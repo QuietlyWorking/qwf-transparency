@@ -2,20 +2,20 @@
 title: "QWU Backoffice User Manual"
 slug: "user-manual"
 pillar: "open-playbook"
-description: "**Version: 7.03 | Started: 251223 | Updated: 261105**"
+description: "**Version: 7.25 | Started: 251223 | Updated: 261202**"
 publishDate: "2024-12-20"
-modifiedDate: "2026-12-01"
+modifiedDate: "2026-12-02"
 tags: ["operations", "pkm", "automation", "azure", "docker", "calendar", "leads", "wisdom", "experts", "l4g", "content-calendar", "relationships"]
 isHome: false
 ---
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-02 01:04 | Source version: 7.24
+> Generated: 2026-12-02 19:15 | Source version: 7.25
 
 # QWU Backoffice User Manual
 
-**Version: 7.03 | Started: 251223 | Updated: 261105**
+**Version: 7.25 | Started: 251223 | Updated: 261202**
 
 A comprehensive guide to the QWU Backoffice agent workspace, covering architecture, daily operations, automation, and development workflows. These notes serve both as operational documentation and educational curriculum for Missing Pixel students.
 
@@ -1574,6 +1574,8 @@ QCM is a homegrown context management system (v2.2.1, Session 378) that drives i
 | 95% | **EMERGENCY** | Compaction imminent. Run `/session-wrap-up --scope=essential` (Tier 1 only; Tier 2 deferred to fresh session via Step 7 kickoff prompt) |
 
 Token counting uses ground-truth from the Anthropic API (transcript JSONL `usage` block: `input_tokens + cache_read_input_tokens + cache_creation_input_tokens`). No estimation. Context window detected via `QCM_CONTEXT_WINDOW` env var > hook stdin `context_window` field (future-proof) > `DEFAULT_CONTEXT_WINDOW = 1_000_000` constant. Per-session cache in `session_context_window` table.
+
+**Auto-compact stays at 1M (TIG, 2026-12-02).** Claude Code 2.1.334 changed the default auto-compact window on 1M models to 400K (a session compacts near 367K) to save usage. TIG kept 1M on every model ("keep all"), because the percentages above assume a 1M window: at 400K a session would compact at about 37% on this gauge, before the 70% warning fires. If the window is ever lowered, set `QCM_CONTEXT_WINDOW` to match the same day. A newly released model starts on the 400K default until `/autocompact` is run again. Detail: `claude_tool_wisdom.md` §Auto-compact defaults to 400K.
 
 **Recommended all-day workflow ... handoff at 90%, not marathon sessions:**
 - Let the threshold monitor drive session boundaries; trust the 90% alert
@@ -5618,8 +5620,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.24 by generate_public_manual.py"
-generated: "2026-12-02 01:04"
+source: "Auto-generated from private manual v7.25 by generate_public_manual.py"
+generated: "2026-12-02 19:15"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -14612,4 +14614,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-02 01:04 (v7.24)*
+*Last updated: 2026-12-02 19:15 (v7.25)*
