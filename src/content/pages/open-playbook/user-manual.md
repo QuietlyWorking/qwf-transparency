@@ -11,7 +11,7 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-02 19:15 | Source version: 7.25
+> Generated: 2026-12-06 01:13 | Source version: 7.26
 
 # QWU Backoffice User Manual
 
@@ -1437,6 +1437,8 @@ Claude executes without asking "May I run this command?" each time.
 
 Since 2026-09-09 the backoffice holds more than one Claude Max subscription (`tig@` = #1, `claude002@` = #2, each in its own `~/.claude*` config directory) and a small system decides which one every NEW session starts on. Nothing ever moves a RUNNING session.
 
+**Spend the room that expires first (2026-12-05, router v1.6.1):** room on a weekly limit is lost at its refill, so a new session goes to the account whose binding limit **refills soonest**, as long as it has room to spare: more than a cushion left after what its sessions are on pace to use in the next 3 hours. The cushion is 20% within a day of the refill, rises to 30% three days out, and melts to nothing in the last 3 hours. When no account has room to spare, the ranking below decides (most room on the binding limit). The poller writes each limit's pace (`pace_per_hour`); the card's top line reads "New sessions go to: <account>" and names any account that refills sooner but was passed over, and why.
+
 **The one rule (corrected 2026-10-06):** a Max subscription is three limits with three reset clocks (5-hour session window, weekly all-models, weekly scoped to one model). Routing ranks on the limit **Anthropic itself marks binding for that account right now**, only among accounts alive on every window. Ties fall through to the fullest limit, then total load, then the account name ... **never to list order**.
 
 > ⚠ **Why that sentence used to name Fable, and why it must never name a limit again.** Until 2026-10-06 the rule was "rank on the weekly limit scoped to Fable." True when written ... Fable was the binding limit at 90%+ through September. Then both Fable windows rolled over, every account read **0%** on the only dimension being compared, the ranking went flat, and the tie fell to list order. **Ten live sessions ran on one paid subscription and zero on the other for three days**, while the capacity card beside it correctly named the idle account as the one with the most room. A hand-named dimension cannot report that it has gone stale; it just reads 0, which is the most attractive value in the ranking. Pinned by `tests/test_claude_account_picker_ranks_on_binding_limit.py` ... 8 cases, each run with the account list **both ways**, because an order-dependent answer is what a dead ranking signal looks like from the outside.
@@ -1446,7 +1448,7 @@ Since 2026-09-09 the backoffice holds more than one Claude Max subscription (`ti
 | Piece | Script | Cadence | What it does |
 |-------|--------|---------|--------------|
 | Gauge | `poll_claude_account_limits.py` | cron `*/20` | Reads every login's real limits from Anthropic (percentages, fail-loud, three states: ok / no room / cannot read); upserts `hq_claude_account_limits` and deletes any limit Anthropic stops reporting (v1.9.0, so the card never shows a removed window); writes `.tmp/claude_capacity.json` |
-| Card | HQ `/subscriptions` + dashboard widget + mobile | live | "Most room now: <account>", every limit, reset clocks, BINDING marker, amber "unreadable since" note |
+| Card | HQ `/subscriptions` + dashboard widget + mobile | live | "New sessions go to: <account>" (was "Most room now" until 2026-12-05), each limit's pace, every limit, reset clocks, BINDING marker, amber "unreadable since" note |
 | Brain | `pick_claude_account.py` | on demand | Prints the config dir a new session should use; `--explain` shows every account's standing; `--resume <id>` pins a conversation to the directory that holds it; any doubt = default account |
 | Terminal door | the bare `claude` command (`~/.local/bin/claude`) | every terminal session | Shim in front of the CLI's own version binary, resolved numerically at run time. **Added 2026-10-06** ... until then this path was a plain symlink, so every terminal session skipped the picker entirely and landed on the default account |
 | Terminal door, explicit | `launch_claude_session.sh` (`1`, `2`, `claude002`, or `--explain`) | on demand | Forces a named account, or asks the picker. Sets `CLAUDE_CONFIG_DIR`, which both shims honor without picking twice |
@@ -5620,8 +5622,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.25 by generate_public_manual.py"
-generated: "2026-12-02 19:15"
+source: "Auto-generated from private manual v7.26 by generate_public_manual.py"
+generated: "2026-12-06 01:13"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -14614,4 +14616,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-02 19:15 (v7.25)*
+*Last updated: 2026-12-06 01:13 (v7.26)*
