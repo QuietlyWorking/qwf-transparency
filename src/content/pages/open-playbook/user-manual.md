@@ -4,14 +4,14 @@ slug: "user-manual"
 pillar: "open-playbook"
 description: "**Version: 7.25 | Started: 251223 | Updated: 261202**"
 publishDate: "2024-12-20"
-modifiedDate: "2026-12-02"
+modifiedDate: "2026-12-07"
 tags: ["operations", "pkm", "automation", "azure", "docker", "calendar", "leads", "wisdom", "experts", "l4g", "content-calendar", "relationships"]
 isHome: false
 ---
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-06 01:13 | Source version: 7.26
+> Generated: 2026-12-07 21:28 | Source version: 7.27
 
 # QWU Backoffice User Manual
 
@@ -222,6 +222,17 @@ The QWU infrastructure is monitored at three layers, all documented in `005 Oper
 | Show the work where it will live | Putting an ad on the real card beside its neighbors answered the owner's worry in one picture. Teaches testing a design in its real setting. | Beginner |
 
 **Most valuable MP exercise:** give a student one advertising claim and ask them to find, read and grade two sources for it, then write one sentence on how well each fits a mailed card.
+
+#### MP Training Opportunities (from the L4G sample ad tool, 2026-12-07, Session 1032)
+
+| Skill / Pattern | Why It Teaches | Difficulty |
+|-----------------|----------------|------------|
+| Ask a second reader to break your check | A fix that let a styled headline pass ("A Happy Accountant...") was broken twice by a second model before it shipped: "A" + "part" would have printed as "Apart". Teaches that a rule which loosens what may print is tested by someone trying to defeat it, and that each reported break is run again before it is believed. | Intermediate |
+| A word is not the same as a piece of a word | The old "their own words" check passed "Free Experience" out of a real page's "Stress-Free Experience". Teaches boundaries: whole words, whole numbers ("$49.99", "50%"), and why a substring test is not a word test. | Beginner |
+| Prove a change moved nothing | Every redraw was held against the page TIG had approved, dot for dot, before anything was uploaded; every upload was read back by fingerprint. Teaches regression checks on visual output. | Intermediate |
+| Write for the reader, not about your own rules | TIG cut "No button anywhere" and "Our rule that a printed ad may be answered by a map." from every back: they told the owner our rules, not something about their ad. Teaches editing a document from the reader's side. | Beginner |
+
+**Most valuable MP exercise:** give a student a short check that says "this line is on the page" and a page of real text, and ask them to find three lines it wrongly accepts.
 
 #### MP Training Opportunities (from the 2026-10-28 resize-night pre-checks, Session 834)
 
@@ -5622,8 +5633,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.26 by generate_public_manual.py"
-generated: "2026-12-06 01:13"
+source: "Auto-generated from private manual v7.27 by generate_public_manual.py"
+generated: "2026-12-07 21:28"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -14616,4 +14627,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-06 01:13 (v7.26)*
+*Last updated: 2026-12-07 21:28 (v7.27)*
