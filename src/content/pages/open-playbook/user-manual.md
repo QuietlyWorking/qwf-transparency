@@ -11,7 +11,7 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-07 21:28 | Source version: 7.27
+> Generated: 2026-12-07 22:57 | Source version: 7.28
 
 # QWU Backoffice User Manual
 
@@ -233,6 +233,17 @@ The QWU infrastructure is monitored at three layers, all documented in `005 Oper
 | Write for the reader, not about your own rules | TIG cut "No button anywhere" and "Our rule that a printed ad may be answered by a map." from every back: they told the owner our rules, not something about their ad. Teaches editing a document from the reader's side. | Beginner |
 
 **Most valuable MP exercise:** give a student a short check that says "this line is on the page" and a page of real text, and ask them to find three lines it wrongly accepts.
+
+#### MP Training Opportunities (from pricing a cloud machine for a student learning Unreal Engine, 2026-12-07, Session 1033)
+
+| Skill / Pattern | Why It Teaches | Difficulty |
+|-----------------|----------------|------------|
+| Price the whole bill, not the hourly rate | A $0.71-an-hour cloud machine really costs the hour plus its disk, plus the video stream leaving the cloud (about $0.09 per GB, roughly 4 GB an hour), plus the Windows licence. Teaches building a cost model from every line a provider charges. | Beginner |
+| Price every tier against the real use | A $43.99 "Lite" plan had the same machine as the $54.99 plan and a 120-hour cap that covered the student's likely use; the first pass skipped it. Teaches checking each plan's limits against the hours actually needed. | Beginner |
+| Cross-check two research reports | A second AI research report found four things the first missed and made three mistakes of its own (a missing cost, an acquisition called a shutdown, a stale price). Teaches diffing claims and verifying each one at its source before merging. | Intermediate |
+| Find the crossover | A slider showed where paying by the hour stops beating a flat monthly price (about 5 to 7 hours a week here), and when buying a machine pays back (about 19 months). Teaches break-even thinking. | Beginner |
+
+**Most valuable MP exercise:** give a student three ways to rent a computer and one to buy one, and ask them to find the weekly hours at which each one becomes the cheapest.
 
 #### MP Training Opportunities (from the 2026-10-28 resize-night pre-checks, Session 834)
 
@@ -5633,8 +5644,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.27 by generate_public_manual.py"
-generated: "2026-12-07 21:28"
+source: "Auto-generated from private manual v7.28 by generate_public_manual.py"
+generated: "2026-12-07 22:57"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -14627,4 +14638,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-07 21:28 (v7.27)*
+*Last updated: 2026-12-07 22:57 (v7.28)*
