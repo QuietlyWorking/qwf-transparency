@@ -4,14 +4,14 @@ slug: "user-manual"
 pillar: "open-playbook"
 description: "**Version: 7.25 | Started: 251223 | Updated: 261202**"
 publishDate: "2024-12-20"
-modifiedDate: "2026-12-07"
+modifiedDate: "2026-12-08"
 tags: ["operations", "pkm", "automation", "azure", "docker", "calendar", "leads", "wisdom", "experts", "l4g", "content-calendar", "relationships"]
 isHome: false
 ---
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-07 22:57 | Source version: 7.28
+> Generated: 2026-12-08 09:34 | Source version: 7.29
 
 # QWU Backoffice User Manual
 
@@ -242,6 +242,8 @@ The QWU infrastructure is monitored at three layers, all documented in `005 Oper
 | Price every tier against the real use | A $43.99 "Lite" plan had the same machine as the $54.99 plan and a 120-hour cap that covered the student's likely use; the first pass skipped it. Teaches checking each plan's limits against the hours actually needed. | Beginner |
 | Cross-check two research reports | A second AI research report found four things the first missed and made three mistakes of its own (a missing cost, an acquisition called a shutdown, a stale price). Teaches diffing claims and verifying each one at its source before merging. | Intermediate |
 | Find the crossover | A slider showed where paying by the hour stops beating a flat monthly price (about 5 to 7 hours a week here), and when buying a machine pays back (about 19 months). Teaches break-even thinking. | Beginner |
+| Read your own account's limits before planning | Before recommending a cloud GPU machine for our own rendering, a read-only check showed our Azure account is allowed zero of the GPU machine families and only 3 spare cores at the discount rate, so Microsoft must raise limits first (a wait of days). Azure's public price list gave the real hourly rates (a full 24 GB card: $4.86 regular, about $0.90 at the discount rate). Teaches checking quotas and the provider's own price list before a plan depends on them. | Beginner |
+| List only what you read | The comparison page listed the vendor's own plans page as a source before anyone had opened it. Reading it confirmed every price and showed three limits the reviews had missed. Teaches that a source list is a set of receipts. | Beginner |
 
 **Most valuable MP exercise:** give a student three ways to rent a computer and one to buy one, and ask them to find the weekly hours at which each one becomes the cheapest.
 
@@ -5644,8 +5646,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.28 by generate_public_manual.py"
-generated: "2026-12-07 22:57"
+source: "Auto-generated from private manual v7.29 by generate_public_manual.py"
+generated: "2026-12-08 09:34"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -14638,4 +14640,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-07 22:57 (v7.28)*
+*Last updated: 2026-12-08 09:34 (v7.29)*
