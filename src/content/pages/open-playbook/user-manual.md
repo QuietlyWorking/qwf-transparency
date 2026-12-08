@@ -2,7 +2,7 @@
 title: "QWU Backoffice User Manual"
 slug: "user-manual"
 pillar: "open-playbook"
-description: "**Version: 7.25 | Started: 251223 | Updated: 261202**"
+description: "**Version: 7.30 | Started: 251223 | Updated: 261208**"
 publishDate: "2024-12-20"
 modifiedDate: "2026-12-08"
 tags: ["operations", "pkm", "automation", "azure", "docker", "calendar", "leads", "wisdom", "experts", "l4g", "content-calendar", "relationships"]
@@ -11,11 +11,11 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-08 09:34 | Source version: 7.29
+> Generated: 2026-12-08 09:42 | Source version: 7.30
 
 # QWU Backoffice User Manual
 
-**Version: 7.25 | Started: 251223 | Updated: 261202**
+**Version: 7.30 | Started: 251223 | Updated: 261208**
 
 A comprehensive guide to the QWU Backoffice agent workspace, covering architecture, daily operations, automation, and development workflows. These notes serve both as operational documentation and educational curriculum for Missing Pixel students.
 
@@ -5646,8 +5646,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.29 by generate_public_manual.py"
-generated: "2026-12-08 09:34"
+source: "Auto-generated from private manual v7.30 by generate_public_manual.py"
+generated: "2026-12-08 09:42"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -13508,6 +13508,15 @@ TIG's own countdown to his talk: seven dated emails, drawn as arcade announcemen
 ### TIG's workstation: Windows updates
 Updates had been paused through registry settings during a 2025 scare that was later cleared. A read-only PowerShell check (`002 Projects/_QWU Backoffice Automation/windows-update-check-2026-10-31.ps1`) finds how updates were blocked; the undo (`windows-update-undo-2026-10-31.ps1`) saves copies, makes a restore point and removes the block, after a full backup with Veeam Agent for Windows Free. The remaining Windows hardening steps are on the plan.
 
+### Monthly security review and standing guards (December 2026)
+
+- **The monthly review.** Early each month, a /harden session reviews a rotating set of targets: two or three apps, or the backoffice servers once a quarter (the rotation table lives in each review's kickoff). Read-only reviewers report, an independent checker tries to disprove every high finding, and nothing changes without TIG's word ("go" for a fix, "ship" for a deploy, "migrate" for a database change). Each review parks the next one with a fresh kickoff in `002 Projects/_QWU Backoffice Automation/Kickoff Prompts/`. The findings stay in a private local report, never in the vault.
+- **Old deployed copies.** Cloudflare keeps every past deployment of an app answering at its own address. `prune_pages_deployments.py` (dry run by default) deletes old production copies and keeps the live one plus the one before it, so a one-click rollback still works. Previews are never touched. Run it each quarter.
+- **The backoffice Supabase key.** The key our scripts use for Supabase's account API is a limited token: it reaches only QWF's organization and only the jobs our tools do. It expires each year, and the daily security check (`check_security_posture.py`) warns from 30 days before. Making its replacement is TIG's, on Supabase's tokens page. Sign-in setting changes need its "Project settings" permission at read and write.
+- **Database passwords.** A Supabase project's `postgres` password is changed only with the dashboard's Reset button, which also updates Supabase's own services. `check_qcm_db_password.py` proves QCM's new value works afterward.
+- **n8n holds no Supabase account key or database password.** `strip_n8n_env_secrets.py` keeps that list and proves it by name.
+- **App headers.** QNT, QQT and HQ send the standard protective headers (HTTPS only, no framing by other sites). A SvelteKit app sets them in its server hooks as well as in `_headers`, because that file reaches only the files Cloudflare serves directly.
+
 ### Training Opportunities
 
 | Task | Skills Taught | Prerequisites | Est. Time | Complexity |
@@ -13519,6 +13528,9 @@ Updates had been paused through registry settings during a 2025 scare that was l
 | Stage DNSSEC on a test domain and verify with validating resolvers | DNS, DNSSEC, dig, staged rollout | DNS basics | 2 hours plus waiting | Advanced |
 | Build a "tell me once" config watcher with a dead-man heartbeat | Monitoring design, fingerprints, alert fatigue | Python | 4 hours | Advanced |
 | Diagnose a blocked Windows Update with a read-only PowerShell check | Windows registry, policies, services, PowerShell | Windows basics | 2 hours | Beginner to Intermediate |
+| Read a database's grants and row rules to find what a public key can reach (functions that run as their owner, leftover rights) | PostgreSQL privileges, row-level security, least privilege | SQL basics | 3 hours | Intermediate |
+| Rehearse a database change and its undo inside a transaction that rolls back, then apply it | Safe change practice, transactions, verification | SQL basics | 2 hours | Intermediate |
+| Make a limited cloud API token and prove each permission it needs with harmless calls | Least privilege, API testing, change verification | REST basics | 1 hour | Beginner to Intermediate |
 
 ---
 
@@ -14640,4 +14652,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-08 09:34 (v7.29)*
+*Last updated: 2026-12-08 09:42 (v7.30)*
