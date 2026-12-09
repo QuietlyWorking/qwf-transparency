@@ -4,14 +4,14 @@ slug: "user-manual"
 pillar: "open-playbook"
 description: "**Version: 7.30 | Started: 251223 | Updated: 261208**"
 publishDate: "2024-12-20"
-modifiedDate: "2026-12-08"
+modifiedDate: "2026-12-09"
 tags: ["operations", "pkm", "automation", "azure", "docker", "calendar", "leads", "wisdom", "experts", "l4g", "content-calendar", "relationships"]
 isHome: false
 ---
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-08 09:42 | Source version: 7.30
+> Generated: 2026-12-09 22:42 | Source version: 7.31
 
 # QWU Backoffice User Manual
 
@@ -233,6 +233,17 @@ The QWU infrastructure is monitored at three layers, all documented in `005 Oper
 | Write for the reader, not about your own rules | TIG cut "No button anywhere" and "Our rule that a printed ad may be answered by a map." from every back: they told the owner our rules, not something about their ad. Teaches editing a document from the reader's side. | Beginner |
 
 **Most valuable MP exercise:** give a student a short check that says "this line is on the page" and a page of real text, and ask them to find three lines it wrongly accepts.
+
+#### MP Training Opportunities (from the L4G sample ad tool's review rules, 2026-12-09, Session 1040)
+
+| Skill / Pattern | Why It Teaches | Difficulty |
+|-----------------|----------------|------------|
+| Allow a short list instead of blocking a long one | A check that blocked known names let new ones through four times ("Will" reads as a word beside "we will"). A short list of plain words a quote may open with closed it. Teaches allowlist against blocklist, and the cost: some good quotes are refused. | Intermediate |
+| Say only what you counted | "Yelp's 32 low reviews" was wrong when 300 of 575 reviews had been read; "the 32 low reviews we read on Yelp" was right. Teaches the difference between a sample and the whole. | Beginner |
+| Check a complaint at its source | A reviewer called a line too strong. The company's own page said "must", so the line stayed. Teaches reading the source before fixing a reported fault. | Beginner |
+| A time has a place | A review written the evening of November 30 in California was stamped December 1 in world time, and a page named the wrong month. Teaches time zones with a real consequence. | Intermediate |
+
+**Most valuable MP exercise:** give a student twenty made-up reviews and a rule meant to keep names out of quotes, and ask them to get one name past it. Then ask them to fix the rule and say what good quotes it now refuses.
 
 #### MP Training Opportunities (from pricing a cloud machine for a student learning Unreal Engine, 2026-12-07, Session 1033)
 
@@ -5646,8 +5657,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.30 by generate_public_manual.py"
-generated: "2026-12-08 09:42"
+source: "Auto-generated from private manual v7.31 by generate_public_manual.py"
+generated: "2026-12-09 22:42"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -14652,4 +14663,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-08 09:42 (v7.30)*
+*Last updated: 2026-12-09 22:42 (v7.31)*
