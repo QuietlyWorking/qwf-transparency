@@ -2,7 +2,7 @@
 title: "QWU Backoffice User Manual"
 slug: "user-manual"
 pillar: "open-playbook"
-description: "**Version: 7.30 | Started: 251223 | Updated: 261208**"
+description: "**Version: 7.31 | Started: 251223 | Updated: 261209**"
 publishDate: "2024-12-20"
 modifiedDate: "2026-12-09"
 tags: ["operations", "pkm", "automation", "azure", "docker", "calendar", "leads", "wisdom", "experts", "l4g", "content-calendar", "relationships"]
@@ -11,11 +11,11 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-09 22:42 | Source version: 7.31
+> Generated: 2026-12-10 05:13 | Source version: 7.31
 
 # QWU Backoffice User Manual
 
-**Version: 7.30 | Started: 251223 | Updated: 261208**
+**Version: 7.31 | Started: 251223 | Updated: 261209**
 
 A comprehensive guide to the QWU Backoffice agent workspace, covering architecture, daily operations, automation, and development workflows. These notes serve both as operational documentation and educational curriculum for Missing Pixel students.
 
@@ -5658,7 +5658,7 @@ Format: Searchable markdown with YAML frontmatter
 type: meeting-transcript
 tags: [transcript, imported]
 source: "Auto-generated from private manual v7.31 by generate_public_manual.py"
-generated: "2026-12-09 22:42"
+generated: "2026-12-10 05:13"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -14663,4 +14663,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-09 22:42 (v7.31)*
+*Last updated: 2026-12-10 05:13 (v7.31)*
