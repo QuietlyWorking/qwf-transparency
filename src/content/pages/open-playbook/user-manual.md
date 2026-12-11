@@ -11,7 +11,7 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-11 04:59 | Source version: 7.32
+> Generated: 2026-12-11 05:29 | Source version: 7.33
 
 # QWU Backoffice User Manual
 
@@ -244,6 +244,17 @@ The QWU infrastructure is monitored at three layers, all documented in `005 Oper
 | A time has a place | A review written the evening of November 30 in California was stamped December 1 in world time, and a page named the wrong month. Teaches time zones with a real consequence. | Intermediate |
 
 **Most valuable MP exercise:** give a student twenty made-up reviews and a rule meant to keep names out of quotes, and ask them to get one name past it. Then ask them to fix the rule and say what good quotes it now refuses.
+
+#### MP Training Opportunities (from estimating a supporter's e-signature cost, 2026-12-10, Session 1049)
+
+| Skill / Pattern | Why It Teaches | Difficulty |
+|-----------------|----------------|------------|
+| Find the billing unit before you count | The first guess was "we pay per proposal." The vendor's own pricing page says "charged per envelope sent for signature," and our own code sends one envelope per agreement, never per proposal, so 141 proposals a month cost nothing there. Teaches reading what a vendor actually bills before counting anything. | Beginner |
+| Count with three signals when the system hides the event | The CRM never records the day a contract was signed. Jobs that went on to sign, first deposits received, and jobs still marked approved all landed near 20 a month. Teaches estimating from independent proxies and checking that they agree. | Intermediate |
+| Say how much a signal covers | 30% of signed jobs had no estimate in the CRM, so the estimate-based count is a floor (21) and the honest range runs to about 30. Teaches reporting a range with its reason instead of one number. | Intermediate |
+| Notice when two sources disagree | The CRM shows a change order on about half of signed jobs; the office's own sheet lists 11 in four months. That gap became a question for the person who writes them. Teaches turning a data conflict into a question for the person who knows. | Beginner |
+
+**Most valuable MP exercise:** give a student a month of made-up job records with no "signed on" date, and ask them to estimate how many contracts were signed using two different clues, then explain why the two answers differ.
 
 #### MP Training Opportunities (from pricing a cloud machine for a student learning Unreal Engine, 2026-12-07, Session 1033)
 
@@ -5657,8 +5668,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.32 by generate_public_manual.py"
-generated: "2026-12-11 04:59"
+source: "Auto-generated from private manual v7.33 by generate_public_manual.py"
+generated: "2026-12-11 05:29"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -14686,4 +14697,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-11 04:59 (v7.32)*
+*Last updated: 2026-12-11 05:29 (v7.33)*
