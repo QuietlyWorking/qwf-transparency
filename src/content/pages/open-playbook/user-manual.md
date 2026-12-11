@@ -4,14 +4,14 @@ slug: "user-manual"
 pillar: "open-playbook"
 description: "**Version: 7.31 | Started: 251223 | Updated: 261209**"
 publishDate: "2024-12-20"
-modifiedDate: "2026-12-09"
+modifiedDate: "2026-12-10"
 tags: ["operations", "pkm", "automation", "azure", "docker", "calendar", "leads", "wisdom", "experts", "l4g", "content-calendar", "relationships"]
 isHome: false
 ---
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-10 05:13 | Source version: 7.31
+> Generated: 2026-12-11 04:59 | Source version: 7.32
 
 # QWU Backoffice User Manual
 
@@ -5657,8 +5657,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.31 by generate_public_manual.py"
-generated: "2026-12-10 05:13"
+source: "Auto-generated from private manual v7.32 by generate_public_manual.py"
+generated: "2026-12-11 04:59"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -8347,6 +8347,29 @@ qnt_recap_generator.py      16-section registry -> TWO editions (member + visito
   OR      draft_qnt_recap_emails.py --create   <- CURRENT PRACTICE
                                           one Outlook DRAFT per recipient; NO send path
 ```
+
+**Current practice since 2026-11-05: test copies, then one send on TIG's word.** The weekly recap goes out through
+`qnt_recap_send.py --assume-yes`. A dry run writes previews, `--test-to-tig` puts one `[TEST <fingerprint>]` copy of each
+edition in TIG's inbox, and the real send needs `--send --expect-fingerprint <the one he approved>`: any changed word,
+picture or recipient is a new fingerprint and new test copies. Slide screenshots ride inside the email with
+`--pictures <manifest>`. The weekly steps live in the agent runbook `memory/reference_qnt_weekly_recap_runbook.md` and
+each week's working folder `.tmp/qnt-recap-<date>/STATE.md`.
+
+**Every listed person has a circle picture (2026-12-10, sender v1.3.0, generator v1.5.0, `resolve_recap_faces.py`).**
+On by default, no flag (`--no-faces` is the way back). Members see one on each visitor card and on the Member
+Spotlight; visitors see one on every member card. A picture is used only when a person stands behind it, in this
+order: the member's own photo in QNT, a picture TIG confirmed (`confirm_recap_picture.py`), the LinkedIn picture on a
+registration whose LinkedIn a person on our side confirmed. Anyone else gets a circle with their initials, so the
+cards line up. A member's picture reaches the visitors' edition only when they share their photo with everyone in
+QNT. The dry run's `faces` block names who got initials. The app's stored drafts carry no faces.
+
+#### MP Training Opportunities (from the 2026-12-10 recap pictures)
+
+| Task | Skills taught | Prerequisites | Time | Level |
+|------|---------------|---------------|------|-------|
+| Add an initials circle for anyone with no picture | Drawing a picture in code (Pillow), why a picture beats rounded corners in Outlook | Basic Python | 1 hour | Beginner |
+| Decide whose picture may be shown to whom | Reading a person's own sharing choices before showing anything, and what to do when the choice cannot be read | The initials task | 1 hour | Intermediate |
+| Keep the old output byte for byte when the new feature is off | Writing a test that proves a change did not move anything it was not meant to | Basic pytest | 1 hour | Intermediate |
 
 **Only public messages are saved (live 2026-11-24, migration 069).** A database trigger keeps only messages to Everyone on
 every save of `meetings.chat_raw`. The keeper's own private messages go to a sealed holding table no login or service key can
@@ -14663,4 +14686,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-10 05:13 (v7.31)*
+*Last updated: 2026-12-11 04:59 (v7.32)*
