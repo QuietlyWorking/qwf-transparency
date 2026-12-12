@@ -11,7 +11,7 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-11 05:29 | Source version: 7.33
+> Generated: 2026-12-11 21:26 | Source version: 7.34
 
 # QWU Backoffice User Manual
 
@@ -5668,8 +5668,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.33 by generate_public_manual.py"
-generated: "2026-12-11 05:29"
+source: "Auto-generated from private manual v7.34 by generate_public_manual.py"
+generated: "2026-12-11 21:26"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -6254,6 +6254,7 @@ Until 2026-11-04 the pipeline searched the whole body for words like "unsubscrib
 | Closing notes (v1.8.0, 2026-10-23) | "Thanks for the reminder!", "Got it", "Automation is amazing!" and the like get no draft and no text; the drafter judges by meaning (no word list) and drafts whenever unsure. If the thread shows something TIG still owes, he gets one text saying the reply brief has it |
 | Review fixes (v1.8.1, 2026-10-24) | the first independent review's fixes: a question followed by a "Thanks!" on the same thread is still drafted (it had been marked covered by a draft that never existed); "You asked" shows only a whole sentence of the sender's own words, never TIG's; the short answer is checked with the reply; a layout error falls back to the plain body |
 | Notes' remembered line (2026-10-24) | notes drafted with `create_outlook_draft.py --design note` to ONE person carry a "Since we last talked" box quoted word for word from the newest recap TIG sent them (90 days at most), with strict rails (no youth, family, health, money, faith, hard times or other people's names); absent when unsure; `--corner none` leaves it off. Cc and Bcc count as readers |
+| Meeting page button (v1.13.0, ON 2026-12-11) | when a reply asks a member to act on one of their own set mentor meetings and goes to that member alone, the green What Happens Next card carries an "Open your meeting page" button. The model never sees the link (it gets a ref); the meeting is re-checked live and Outlook's readers re-counted before the body goes on; any "no" leaves the plain words. Off: remove `next_action_button` from the config |
 | Stand down | set `armed: false` in `005 Operations/Execution/watched_sender_config.json` |
 | Evidence | one brief per watched email in `002 Projects/_QWU Backoffice Automation/Reply Briefs/` |
 
@@ -14697,4 +14698,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-11 05:29 (v7.33)*
+*Last updated: 2026-12-11 21:26 (v7.34)*
