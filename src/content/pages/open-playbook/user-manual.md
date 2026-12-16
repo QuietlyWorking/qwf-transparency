@@ -11,7 +11,7 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-11 21:26 | Source version: 7.34
+> Generated: 2026-12-16 06:59 | Source version: 7.35
 
 # QWU Backoffice User Manual
 
@@ -5668,8 +5668,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.34 by generate_public_manual.py"
-generated: "2026-12-11 21:26"
+source: "Auto-generated from private manual v7.35 by generate_public_manual.py"
+generated: "2026-12-16 06:59"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -8185,6 +8185,18 @@ Submit. It came from a mentor's bug report: an empty box could not tell "no" fro
 per meeting, so a line from a private talk reached people who had left. A soft "it'll probably be today or tomorrow" printed as a due date. A
 Zoom name that isn't plain ASCII loses its speaker label. And drafts don't buy review time: TIG sent these about two minutes after the "drafts ready"
 text, so any check must live inside the pipeline. See `process_zoom_recording.md`, changelog 2026-11-03, and the parked kickoff `qnt-mentor-yes-no-followups-parked-kickoff-2026-11-05.md`.
+
+### MP Training Opportunities ⭐ (from the L4G Keep My Spot money side, round 8, 2026-12-15, Session 1073)
+
+| Skill / Pattern | Why It Teaches | Difficulty |
+|-----------------|----------------|------------|
+| Proving a payment page against the real payment provider in its test mode, headless, after a stand-in had passed it (typing test cards into the provider's own frame, completing its test bank check) | A stand-in proves your logic, never the provider's screen: the real render showed an email sign-up and a bank option the stand-in could not | Intermediate |
+| One address for a page and its back end on a laptop (a small relay), so the browser needs no cross-site exceptions and no code is edited for the test | Local test environments that match production's shape | Intermediate |
+| Narrowing an "open it for testing" switch to one named account, after noticing the general switch would let any signed-in person act | Least privilege; reading a plan for who it really lets in | Intermediate |
+| Two writers, two guards: the page's server and the background step each refuse a payment method that is not a plain card, because the second writer does not trust the first | Defense in depth | Intermediate |
+| Rehearsing a database change in a throwaway copy of the live structure: apply, test inside a rolled-back transaction, undo back to the exact live fingerprint, re-apply, refuse a second apply | Safe change management | Advanced |
+
+**Most valuable MP exercise:** the stand-in versus the real thing. Students run one page against a fake service and against the real service's test mode, list every difference they can see, and write down which of their tests could ever have caught each one.
 
 ### MP Training Opportunities ⭐ (from Yes and No, 2026-11-03, Session 910)
 
@@ -14698,4 +14710,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-11 21:26 (v7.34)*
+*Last updated: 2026-12-16 06:59 (v7.35)*
