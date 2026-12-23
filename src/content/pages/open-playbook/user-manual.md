@@ -4,14 +4,14 @@ slug: "user-manual"
 pillar: "open-playbook"
 description: "**Version: 7.31 | Started: 251223 | Updated: 261209**"
 publishDate: "2024-12-20"
-modifiedDate: "2026-12-10"
+modifiedDate: "2026-12-23"
 tags: ["operations", "pkm", "automation", "azure", "docker", "calendar", "leads", "wisdom", "experts", "l4g", "content-calendar", "relationships"]
 isHome: false
 ---
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-16 06:59 | Source version: 7.35
+> Generated: 2026-12-23 23:09 | Source version: 7.36
 
 # QWU Backoffice User Manual
 
@@ -244,6 +244,15 @@ The QWU infrastructure is monitored at three layers, all documented in `005 Oper
 | A time has a place | A review written the evening of November 30 in California was stamped December 1 in world time, and a page named the wrong month. Teaches time zones with a real consequence. | Intermediate |
 
 **Most valuable MP exercise:** give a student twenty made-up reviews and a rule meant to keep names out of quotes, and ask them to get one name past it. Then ask them to fix the rule and say what good quotes it now refuses.
+
+#### MP Training Opportunities (from checking a model's memory window, 2026-12-23, Session 1074)
+
+| Skill / Pattern | Why It Teaches | Difficulty |
+|-----------------|----------------|------------|
+| Prove a setting is being read | A setting that already matches the default looks the same whether it works or not. Setting it to an odd value in a throwaway copy, and watching the program change, proved it was being read. Teaches designing a test that can fail. | Beginner |
+| Mark it done only after it is done | A watcher wrote "I know this model" before the work on that model had succeeded, so a failed run was never tried again and nobody was told. Teaches ordering a program's steps so a failure stays visible. | Intermediate |
+
+**Most valuable MP exercise:** give a student a small script that marks each item as handled before handling it, make one item fail, and ask why it never comes back.
 
 #### MP Training Opportunities (from estimating a supporter's e-signature cost, 2026-12-10, Session 1049)
 
@@ -1623,7 +1632,7 @@ QCM is a homegrown context management system (v2.2.1, Session 378) that drives i
 
 Token counting uses ground-truth from the Anthropic API (transcript JSONL `usage` block: `input_tokens + cache_read_input_tokens + cache_creation_input_tokens`). No estimation. Context window detected via `QCM_CONTEXT_WINDOW` env var > hook stdin `context_window` field (future-proof) > `DEFAULT_CONTEXT_WINDOW = 1_000_000` constant. Per-session cache in `session_context_window` table.
 
-**Auto-compact stays at 1M (TIG, 2026-12-02).** Claude Code 2.1.334 changed the default auto-compact window on 1M models to 400K (a session compacts near 367K) to save usage. TIG kept 1M on every model ("keep all"), because the percentages above assume a 1M window: at 400K a session would compact at about 37% on this gauge, before the 70% warning fires. If the window is ever lowered, set `QCM_CONTEXT_WINDOW` to match the same day. A newly released model starts on the 400K default until `/autocompact` is run again. Detail: `claude_tool_wisdom.md` §Auto-compact defaults to 400K.
+**Auto-compact stays at 1M (TIG, 2026-12-02).** Claude Code 2.1.334 changed the default auto-compact window on 1M models to 400K (a session compacts near 367K) to save usage. TIG kept 1M on every model ("keep all"), because the percentages above assume a 1M window: at 400K a session would compact at about 37% on this gauge, before the 70% warning fires. If the window is ever lowered, set `QCM_CONTEXT_WINDOW` to match the same day. Since 2026-12-23 one catch-all setting covers any model without its own entry, because Opus 5.6 started on the 400K default when it was released and a session compacted twice. On each new release, still run `claude -p "/context"` and check that it reads `/ 1m`. Detail: `claude_tool_wisdom.md` §Auto-compact defaults to 400K.
 
 **Recommended all-day workflow ... handoff at 90%, not marathon sessions:**
 - Let the threshold monitor drive session boundaries; trust the 90% alert
@@ -5668,8 +5677,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.35 by generate_public_manual.py"
-generated: "2026-12-16 06:59"
+source: "Auto-generated from private manual v7.36 by generate_public_manual.py"
+generated: "2026-12-23 23:09"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -14710,4 +14719,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-16 06:59 (v7.35)*
+*Last updated: 2026-12-23 23:09 (v7.36)*
