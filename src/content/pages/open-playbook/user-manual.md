@@ -11,7 +11,7 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-23 23:09 | Source version: 7.36
+> Generated: 2026-12-24 00:09 | Source version: 7.37
 
 # QWU Backoffice User Manual
 
@@ -5677,8 +5677,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.36 by generate_public_manual.py"
-generated: "2026-12-23 23:09"
+source: "Auto-generated from private manual v7.37 by generate_public_manual.py"
+generated: "2026-12-24 00:09"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -8194,6 +8194,16 @@ Submit. It came from a mentor's bug report: an empty box could not tell "no" fro
 per meeting, so a line from a private talk reached people who had left. A soft "it'll probably be today or tomorrow" printed as a due date. A
 Zoom name that isn't plain ASCII loses its speaker label. And drafts don't buy review time: TIG sent these about two minutes after the "drafts ready"
 text, so any check must live inside the pipeline. See `process_zoom_recording.md`, changelog 2026-11-03, and the parked kickoff `qnt-mentor-yes-no-followups-parked-kickoff-2026-11-05.md`.
+
+### MP Training Opportunities ⭐ (from the L4G Keep My Spot handoff, 2026-12-23, Session 1075)
+
+| Skill / Pattern | Why It Teaches | Difficulty |
+|-----------------|----------------|------------|
+| Re-reading live state before writing a handoff, after a week's gap, then running the handoff's own check block exactly as written | A handoff is only as good as the day it was checked | Beginner |
+| Asking who else owns a test record before borrowing it, and what will point at it afterward | A new link between records can block someone else's cleanup | Intermediate |
+| Reading a script's opening lines before asking it for help text | A script with no argument handling runs for real, whatever you type after its name | Beginner |
+
+**Most valuable MP exercise:** hand a student a week-old handoff note. They verify every claim at its source and mark each one still true, changed, or impossible to check.
 
 ### MP Training Opportunities ⭐ (from the L4G Keep My Spot money side, round 8, 2026-12-15, Session 1073)
 
@@ -14719,4 +14729,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-23 23:09 (v7.36)*
+*Last updated: 2026-12-24 00:09 (v7.37)*
