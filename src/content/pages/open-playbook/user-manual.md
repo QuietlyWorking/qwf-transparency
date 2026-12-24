@@ -2,7 +2,7 @@
 title: "QWU Backoffice User Manual"
 slug: "user-manual"
 pillar: "open-playbook"
-description: "**Version: 7.31 | Started: 251223 | Updated: 261209**"
+description: "**Version: 7.38 | Started: 251223 | Updated: 261223**"
 publishDate: "2024-12-20"
 modifiedDate: "2026-12-23"
 tags: ["operations", "pkm", "automation", "azure", "docker", "calendar", "leads", "wisdom", "experts", "l4g", "content-calendar", "relationships"]
@@ -11,11 +11,11 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-24 00:09 | Source version: 7.37
+> Generated: 2026-12-24 00:11 | Source version: 7.38
 
 # QWU Backoffice User Manual
 
-**Version: 7.31 | Started: 251223 | Updated: 261209**
+**Version: 7.38 | Started: 251223 | Updated: 261223**
 
 A comprehensive guide to the QWU Backoffice agent workspace, covering architecture, daily operations, automation, and development workflows. These notes serve both as operational documentation and educational curriculum for Missing Pixel students.
 
@@ -3791,6 +3791,7 @@ const weekAgo = getPacificDaysAgo(7);         // 7 days ago in Pacific
 | Proving What an Automation Actually Does (2026-09-10) | Reading an orchestrator's **per-execution node history** instead of its diagram. A workflow ran every 5 minutes and reported success every time, and its JSON clearly showed the pipeline step ... but the step sat behind a "did new input arrive?" gate, so it fired on exactly one tick and never again. Listing which nodes actually ran per execution, and contrasting the tick around the event with its neighbours, settled in one pass what reading the design could not. The habit being taught: **name the triggering event and the state change you care about out loud, and check they are the same thing.** | Intermediate |
 | Internal vs Outbound Data Boundaries (2026-08-30) | Recognizing that fields sitting side by side in one dict do not share an audience. An LLM analysis record held `{speaker, quote, significance}`; the first two were the person's, the third was our private assessment, and a template pasted all three into their inbox. Teaches trust boundaries, allowlist-not-blocklist rendering, and asking "would I say this to their face?" before interpolating. | Intermediate |
 | Proving a Parser Change Is Safe (2026-11-07) | Changing a reader that live senders share without changing what they do: pin the new code against the OLD code (a parity test that runs the old reader verbatim), compare 31,000 random rows between old and new, plant one fault at a time and prove a test fails for each (mutation testing), and hand the code (not your conclusions) to an adversarial reviewer for several passes. Ship each version by atomic file swap and check who the senders reach before and after | Advanced |
+| Making an AI Prove Its Notes (2026-12-23) | An AI proposes notes from a meeting transcript, and plain code checks each one: the quote must really be there, near its time, said by the person it names. Then a fresh reviewer tries to cheat the checker (look-alike letters that hide a "not", quotes cut mid-word, another person's line). Teaches that the checker is the proof and not the model, that a verified quote still does not make the note right, and to measure what a change does to the next system down the line before calling it safe | Intermediate |
 | Race Conditions and Atomic Claims (2026-08-30) | A status field meaning BOTH "discovered" and "claimed, in flight" let two overlapping jobs process the same record. Teaches state-machine design, `BEGIN EXCLUSIVE` / compare-and-set, lease expiry so a crashed worker cannot wedge a queue forever, and proving the fix with a concurrency test (8 threads, exactly 1 winner) rather than by reasoning. Directly transferable to any job queue. | Advanced |
 | Idempotency by Design (2026-08-30) | Making a repeated run harmless instead of forbidding repeats: a composite primary key claimed inside a transaction, released on failure so a retry can pick it up. Core distributed-systems concept, high employer demand, and demonstrable in a 20-line SQLite example. | Intermediate |
 | The Permission That Silently Does Nothing (2026-09-06) | A database row-security policy listed a role name the application had retired, so an update by a valid manager changed nothing and returned success with an empty result ... the button reported "saved" for a day. Teaches Postgres row-level security, reading `pg_policies` instead of trusting a policy's NAME, and the habit that closes it: any write whose success you are about to REPORT must return its rows and be checked by COUNT, never by the error flag. Also teaches preferring one shared helper function over the same role list copy-pasted into four policies. | Intermediate |
@@ -5677,8 +5678,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.37 by generate_public_manual.py"
-generated: "2026-12-24 00:09"
+source: "Auto-generated from private manual v7.38 by generate_public_manual.py"
+generated: "2026-12-24 00:11"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -14729,4 +14730,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-24 00:09 (v7.37)*
+*Last updated: 2026-12-24 00:11 (v7.38)*
