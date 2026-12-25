@@ -2,20 +2,20 @@
 title: "QWU Backoffice User Manual"
 slug: "user-manual"
 pillar: "open-playbook"
-description: "**Version: 7.38 | Started: 251223 | Updated: 261223**"
+description: "**Version: 7.39 | Started: 251223 | Updated: 261225**"
 publishDate: "2024-12-20"
-modifiedDate: "2026-12-23"
+modifiedDate: "2026-12-25"
 tags: ["operations", "pkm", "automation", "azure", "docker", "calendar", "leads", "wisdom", "experts", "l4g", "content-calendar", "relationships"]
 isHome: false
 ---
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-24 00:11 | Source version: 7.38
+> Generated: 2026-12-25 20:17 | Source version: 7.39
 
 # QWU Backoffice User Manual
 
-**Version: 7.38 | Started: 251223 | Updated: 261223**
+**Version: 7.39 | Started: 251223 | Updated: 261225**
 
 A comprehensive guide to the QWU Backoffice agent workspace, covering architecture, daily operations, automation, and development workflows. These notes serve both as operational documentation and educational curriculum for Missing Pixel students.
 
@@ -244,6 +244,16 @@ The QWU infrastructure is monitored at three layers, all documented in `005 Oper
 | A time has a place | A review written the evening of November 30 in California was stamped December 1 in world time, and a page named the wrong month. Teaches time zones with a real consequence. | Intermediate |
 
 **Most valuable MP exercise:** give a student twenty made-up reviews and a rule meant to keep names out of quotes, and ask them to get one name past it. Then ask them to fix the rule and say what good quotes it now refuses.
+
+#### MP Training Opportunities (from the family story spine, 2026-12-25, Session 1078)
+
+| Skill / Pattern | Why It Teaches | Difficulty |
+|-----------------|----------------|------------|
+| Find the turn | A story lives or dies on one small, true moment. Interview a volunteer with the seven questions in `story-spine.md` and write the beats in their own words. Teaches listening before writing. | Beginner |
+| Check a claim at its source | A popular reel credited the wrong maker. One search and one interview page settled it. Teaches crediting people correctly before repeating a claim. | Beginner |
+| Catch the invented ending | An AI shown only the start of an article guessed how it ended, and the guess read beautifully. Showing it more, and a rule against filling gaps, fixed it. Teaches comparing every claim in a draft with its source. | Intermediate |
+
+**Most valuable MP exercise:** give a student an AI-written post and the article it came from, and ask them to mark each sentence as in the source, a promise, or made up.
 
 #### MP Training Opportunities (from checking a model's memory window, 2026-12-23, Session 1074)
 
@@ -2683,6 +2693,8 @@ After approval, content flows through 4 automated phases:
 | P4: Distribute | `distribute_content_social.py` | Schedule 15-25 posts across Vista Social over 14 days |
 
 **Content Atoms model:** Each video produces atoms (core insight, quotable moments, key stats, visual assets, Big Why statements). Programs assemble their own posts from these atoms. See `005 Operations/Directives/content_distribution.md` for full architecture.
+
+**Story spine (2026-12-25):** any post, email, script, article or ad that tells a story, ours or a supporter's, is built on one family shape: a person, their ordinary day, the small moment it changed, what that led to, life now, and what it keeps giving. Its one home is `.claude/skills/qwf-brand-voice/story-spine.md`; the drafting tools load their block from it through `load_story_spine.py`. Its rules (nothing invented, no young person as the hero, a supporter's yes, no guilt) outrank the shape. News, receipts, prices and how-to are told straight.
 
 **Big Why Rule:** Every cross-program share must explain why THIS content matters to THAT audience. Never generic "our founder posted this."
 
@@ -5678,8 +5690,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.38 by generate_public_manual.py"
-generated: "2026-12-24 00:11"
+source: "Auto-generated from private manual v7.39 by generate_public_manual.py"
+generated: "2026-12-25 20:17"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -14730,4 +14742,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-24 00:11 (v7.38)*
+*Last updated: 2026-12-25 20:17 (v7.39)*
