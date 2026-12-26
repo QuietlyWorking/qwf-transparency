@@ -11,7 +11,7 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-25 20:17 | Source version: 7.39
+> Generated: 2026-12-26 01:02 | Source version: 7.40
 
 # QWU Backoffice User Manual
 
@@ -5690,8 +5690,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.39 by generate_public_manual.py"
-generated: "2026-12-25 20:17"
+source: "Auto-generated from private manual v7.40 by generate_public_manual.py"
+generated: "2026-12-26 01:02"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -6260,6 +6260,25 @@ Until 2026-11-04 the pipeline searched the whole body for words like "unsubscrib
 **The rule now (`email_bulk_signals.py`):** someone else's mail keeps the label only when the words AND the message's own delivery markers agree: `Precedence: bulk`, `list` or `junk`, or a List-Unsubscribe with a web link, unless it has both Re: and In-Reply-To. The label can only shrink. Our own automated sends keep the old rule on purpose, so hundreds of them a month cost nothing and stay out of people's records. On the newest 350 inbox messages: 213 still labelled, 0 newly labelled, 121 unchanged, 16 released to the classifier, about $2 a month. Replies missed since August were filed afterward by `refile_mislabeled_replies.py` (53 of them).
 
 **Known gap ([Networking Chapter]-System-Status K57):** going forward, the vault writer keeps one section per subject and date, so one email on a thread that day can hide the next one from a person's record. Directive: `process_outlook_email.md`.
+
+### Group Chat Drafts (live 2026-12-25) ⭐ NEW
+
+**What it does:** TIG exports his networking chapter's WhatsApp chat to his own Google Drive. Every 15 minutes the backoffice looks for a new
+export, keeps each message once in a closed part of the CRM, writes up to 8 drafts from the last 7 days, and texts him a link. He edits,
+copies and pastes them himself on the CRM's Chat page. Members' own news goes into their vault notes, with a "Take it out" button.
+
+**What it never does:** post to WhatsApp, or link any program to it. WhatsApp's terms ban both. A child's situation or a stranger's private
+trouble is locked before it can reach a draft, a page or a note.
+
+| Need | How |
+|---|---|
+| See what a run did | `.tmp/logs/group_chat_cycle.log` (counts only) |
+| Try it without writing | `draft_group_chat_replies.py --drafts` |
+| Bring in an export by hand | `import_group_chat.py --file PATH` (dry run), then `--apply` |
+| Daily spending cap | `cost_constants.GROUP_CHAT_DAILY_BUDGET` ($2) |
+| An export was refused | It matched under 9 in 10 of the older messages: another export tool, or a phone in another time zone. Compare the two first |
+
+Design and limits: `002 Projects/_Quietly CRM/QCM-Group-Chat-Design.md`.
 
 ### Watched-Sender Reply Drafter (armed 2026-10-07) ⭐ NEW
 
@@ -8571,6 +8590,8 @@ CATHIE_VISITOR_SPREADSHEET_ID="spreadsheet-id"
 | Processing visitor data from sheets | Data entry, spreadsheet skills |
 | Testing email templates | QA, attention to detail |
 | Auditing Ezer email templates for voice consistency | QA, Python reading, pattern recognition ... trace a bug from the user-facing artifact back through f-strings and data sources (Intermediate, ~1 hr) |
+| Breaking your own checks on purpose (write a rule, then 29 broken versions of it, and prove the test catches each) | Security testing, SQL reading, skepticism (Advanced, ~2 hrs) |
+| Meeting real data (a reader built for a documented export format, then handed the file a person really made) | Parsing, edge cases, counting without exposing private words (Intermediate, ~1.5 hrs) |
 | Writing defensive data normalizers (`normalize_first_name` pattern) | Python functions, edge-case design, idempotence, smoke testing ... start with a naive `.capitalize()` then discover why "iPhone" breaks it (Beginner → Intermediate, ~45 min) |
 
 ---
@@ -14742,4 +14763,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-25 20:17 (v7.39)*
+*Last updated: 2026-12-26 01:02 (v7.40)*
