@@ -4,14 +4,14 @@ slug: "user-manual"
 pillar: "open-playbook"
 description: "**Version: 7.39 | Started: 251223 | Updated: 261225**"
 publishDate: "2024-12-20"
-modifiedDate: "2026-12-25"
+modifiedDate: "2026-12-26"
 tags: ["operations", "pkm", "automation", "azure", "docker", "calendar", "leads", "wisdom", "experts", "l4g", "content-calendar", "relationships"]
 isHome: false
 ---
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-26 01:02 | Source version: 7.40
+> Generated: 2026-12-27 04:34 | Source version: 7.41
 
 # QWU Backoffice User Manual
 
@@ -847,6 +847,16 @@ The self-hosted n8n instance uses pinned version tags for stability.
 | Explain one failed run from the server's own log (a restart's catch-up burst tripping sshd MaxStartups) | journalctl, SSH limits, correlating timestamps across two machines | Linux shell | 1 h | Intermediate |
 
 **The weekly package advisory note (2026-10-30, TIG's "guard it" and "today too"):** once a week (Mondays at 06:30 Pacific), `watch_dependency_advisories.py` reads Quietly Networking `main`'s `package.json` and `package-lock.json` and runs `npm audit` on the lockfile only (never an install, never a build gate). One record note goes to #agent-log every week, even when nothing is new: each NEW critical or high advisory in plain words (package, how it comes in, title and link, production tree or development tools only, and whether a same-major fix at least 14 days old exists), then the totals in GitHub's count and npm's. A new critical or high in the production tree also goes to TIG's phone the same day (TODAY), at most once a week. A week that cannot read says so; two in a row send a TODAY alert. Betterstack heartbeat 521772 texts TIG if a week passes without a clean run (security texts go at any hour). Status: `watch_dependency_advisories.py --status`. Repo list: `005 Operations/Data/dependency_advisory_watch_repos.json` (QNT only; another repo joins after its own triage). Detail: QNT System Status, Known Issues, "Dependency security alerts"; `github_tool_wisdom.md`.
+
+**A security update across ten sites (2026-12-25, Session 1081):** one flaw in SvelteKit let a stranger tie up a site with one oversized request. Quietly CRM and nine sister sites got the fix the same evening. The order that worked: (1) for each alert, ask whether the flawed code reaches the live site or only runs in the build tools; (2) search our own code for a copy of the flawed function, because no alert covers a copy; (3) rehearse in a scratch copy, with releases at least 14 days old; (4) save the live site's signed-out pages, publish, and compare; (5) one site at a time, with the previous version ready to put back. The weekly watch now reads the repos listed in `dependency_advisory_watch_repos.json` (seven on 2026-12-26). When a publish fails with Cloudflare code 10000, see `rotate_cf_pages_ci_token.md`.
+
+#### MP Training Opportunities (from the 2026-12-25 ten-site security update, Session 1081)
+
+| Task | Skills taught | Prerequisites | Time | Level |
+|---|---|---|---|---|
+| Sort security alerts by whether the code reaches the live site | threat modeling, npm dependency trees, reading advisories | npm basics | 2 h | Intermediate |
+| Measure a slow regular expression, fix it, and write a test that fails on the old one | regular expressions, performance testing | JavaScript basics | 1.5 h | Intermediate |
+| Compare a site before and after a publish and ignore what changes by itself | HTTP, Python, release checks | Python basics | 2 h | Intermediate |
 
 #### MP Training Opportunities (from the 2026-10-30 package advisory watch)
 
@@ -5690,8 +5700,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.40 by generate_public_manual.py"
-generated: "2026-12-26 01:02"
+source: "Auto-generated from private manual v7.41 by generate_public_manual.py"
+generated: "2026-12-27 04:34"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -14763,4 +14773,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-26 01:02 (v7.40)*
+*Last updated: 2026-12-27 04:34 (v7.41)*
