@@ -11,7 +11,7 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-28 22:47 | Source version: 7.45
+> Generated: 2026-12-28 23:10 | Source version: 7.46
 
 # QWU Backoffice User Manual
 
@@ -5700,8 +5700,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.45 by generate_public_manual.py"
-generated: "2026-12-28 22:47"
+source: "Auto-generated from private manual v7.46 by generate_public_manual.py"
+generated: "2026-12-28 23:10"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -8244,6 +8244,14 @@ text, so any check must live inside the pipeline. See `process_zoom_recording.md
 | Break the code on purpose: change one line at a time and check that a test notices | Testing, critical thinking | Reading simple SQL or Python | 2 hours | Intermediate |
 | Run one step of an automation in a throwaway copy, with stand-ins for the steps before it | Docker, n8n, test design | n8n basics | 3 hours | Advanced |
 | Write a click list someone else can follow without you | Technical writing | None | 1 hour | Beginner |
+
+### MP Training Opportunities ⭐ (from building a one-step-at-a-time focus page, 2026-12-28, Session 1088)
+
+| Task / Pattern | Skills | Prerequisites | Time | Difficulty |
+|---|---|---|---|---|
+| Turn someone's handwritten list into a page that shows one next step, then watch them use it for a day | UX, listening | Basic HTML | 3 hours | Beginner |
+| Test a web page with a pretend mouse, finger and pen, and a stand-in for its saved data | Browser testing, Python | Python basics | 2 hours | Intermediate |
+| Find the words on a page that will be wrong by next week, and plan who changes them | Content design, critical thinking | None | 1 hour | Beginner |
 
 ### MP Training Opportunities ⭐ (from Keep My Spot's money side, round 12, 2026-12-28, Session 1087)
 
@@ -14809,4 +14817,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-28 22:47 (v7.45)*
+*Last updated: 2026-12-28 23:10 (v7.46)*
