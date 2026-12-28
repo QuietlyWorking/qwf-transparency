@@ -4,14 +4,14 @@ slug: "user-manual"
 pillar: "open-playbook"
 description: "**Version: 7.39 | Started: 251223 | Updated: 261225**"
 publishDate: "2024-12-20"
-modifiedDate: "2026-12-26"
+modifiedDate: "2026-12-27"
 tags: ["operations", "pkm", "automation", "azure", "docker", "calendar", "leads", "wisdom", "experts", "l4g", "content-calendar", "relationships"]
 isHome: false
 ---
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-27 04:34 | Source version: 7.41
+> Generated: 2026-12-28 00:24 | Source version: 7.42
 
 # QWU Backoffice User Manual
 
@@ -5700,8 +5700,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.41 by generate_public_manual.py"
-generated: "2026-12-27 04:34"
+source: "Auto-generated from private manual v7.42 by generate_public_manual.py"
+generated: "2026-12-28 00:24"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -8237,6 +8237,17 @@ per meeting, so a line from a private talk reached people who had left. A soft "
 Zoom name that isn't plain ASCII loses its speaker label. And drafts don't buy review time: TIG sent these about two minutes after the "drafts ready"
 text, so any check must live inside the pipeline. See `process_zoom_recording.md`, changelog 2026-11-03, and the parked kickoff `qnt-mentor-yes-no-followups-parked-kickoff-2026-11-05.md`.
 
+### MP Training Opportunities ⭐ (from TIG's own Keep My Spot try, 2026-12-27, Session 1083)
+
+| Skill / Pattern | Why It Teaches | Difficulty |
+|-----------------|----------------|------------|
+| Running a step inside the same program that runs it in production (a throwaway copy of n8n, the same version), after plain tests had passed code that could not work there | A test kitchen with better tools than the real one passes recipes that fail on the day | Intermediate |
+| Making the old code fail in the test the way it failed for a real person, before trusting the fix that passes | A test that cannot fail proves nothing | Beginner |
+| Keeping a safety rule and changing the code when the two disagree (the deploy tool refused a function that named a forbidden field) | Guards are only worth having if they win on ship day | Intermediate |
+| Letting one person walk the whole path, with someone reading the database beside them | A human walk finds what a hundred checks agree to miss | Beginner |
+
+**Most valuable MP exercise:** give students a small script that passes on their laptop and fails in a stripped-down container. They find the missing piece, rebuild the test so it fails first, then fix the script.
+
 ### MP Training Opportunities ⭐ (from the L4G Keep My Spot handoff, 2026-12-23, Session 1075)
 
 | Skill / Pattern | Why It Teaches | Difficulty |
@@ -9797,6 +9808,7 @@ Allowed values (enforced by check constraint): `pending`, `generating`, `ready`,
 - Add `alwaysOutputData: true` to Supabase query nodes that may return zero rows
 - OpenRouter uses short model IDs (`anthropic/claude-sonnet-4`, not `anthropic/claude-sonnet-4-20250514`)
 - Supabase update via native node has UUID filter bugs ... use httpRequest PATCH instead
+- The Code node has no `URLSearchParams` or `URL` (found 2026-12-27) ... build a form body with `encodeURIComponent`, and prove a Code node inside a real throwaway n8n of the same version, not only in plain Node (see `n8n_tool_wisdom.md`)
 
 ### Related Files
 
@@ -14773,4 +14785,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-27 04:34 (v7.41)*
+*Last updated: 2026-12-28 00:24 (v7.42)*
