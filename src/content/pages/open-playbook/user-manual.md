@@ -11,7 +11,7 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-28 00:24 | Source version: 7.42
+> Generated: 2026-12-28 04:39 | Source version: 7.43
 
 # QWU Backoffice User Manual
 
@@ -5700,8 +5700,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.42 by generate_public_manual.py"
-generated: "2026-12-28 00:24"
+source: "Auto-generated from private manual v7.43 by generate_public_manual.py"
+generated: "2026-12-28 04:39"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -8236,6 +8236,14 @@ Submit. It came from a mentor's bug report: an empty box could not tell "no" fro
 per meeting, so a line from a private talk reached people who had left. A soft "it'll probably be today or tomorrow" printed as a due date. A
 Zoom name that isn't plain ASCII loses its speaker label. And drafts don't buy review time: TIG sent these about two minutes after the "drafts ready"
 text, so any check must live inside the pipeline. See `process_zoom_recording.md`, changelog 2026-11-03, and the parked kickoff `qnt-mentor-yes-no-followups-parked-kickoff-2026-11-05.md`.
+
+### MP Training Opportunities ⭐ (from proving a payment step and a database change, 2026-12-27, Session 1084)
+
+| Task | Skills taught | Prerequisites | Time | Level |
+|---|---|---|---|---|
+| Break the code on purpose: change one line at a time and check that a test notices | Testing, critical thinking | Reading simple SQL or Python | 2 hours | Intermediate |
+| Run one step of an automation in a throwaway copy, with stand-ins for the steps before it | Docker, n8n, test design | n8n basics | 3 hours | Advanced |
+| Write a click list someone else can follow without you | Technical writing | None | 1 hour | Beginner |
 
 ### MP Training Opportunities ⭐ (from TIG's own Keep My Spot try, 2026-12-27, Session 1083)
 
@@ -14785,4 +14793,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-28 00:24 (v7.42)*
+*Last updated: 2026-12-28 04:39 (v7.43)*
