@@ -11,7 +11,7 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-28 21:57 | Source version: 7.44
+> Generated: 2026-12-28 22:47 | Source version: 7.45
 
 # QWU Backoffice User Manual
 
@@ -5700,8 +5700,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.44 by generate_public_manual.py"
-generated: "2026-12-28 21:57"
+source: "Auto-generated from private manual v7.45 by generate_public_manual.py"
+generated: "2026-12-28 22:47"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -8244,6 +8244,14 @@ text, so any check must live inside the pipeline. See `process_zoom_recording.md
 | Break the code on purpose: change one line at a time and check that a test notices | Testing, critical thinking | Reading simple SQL or Python | 2 hours | Intermediate |
 | Run one step of an automation in a throwaway copy, with stand-ins for the steps before it | Docker, n8n, test design | n8n basics | 3 hours | Advanced |
 | Write a click list someone else can follow without you | Technical writing | None | 1 hour | Beginner |
+
+### MP Training Opportunities ⭐ (from Keep My Spot's money side, round 12, 2026-12-28, Session 1087)
+
+| Task / Pattern | Skills | Prerequisites | Time | Difficulty |
+|---|---|---|---|---|
+| Prove a change does nothing when it should do nothing: run old and new side by side on hundreds of made-up cases | Testing, SQL or Python | Reading simple code | 2 hours | Intermediate |
+| Compare what changed on the live system with what changed on the practice copy, line for line | Databases, release checks | SQL basics | 2 hours | Intermediate |
+| Find out what a payment page really offers: open two versions in test mode, change one setting, compare the pictures | Research, browser testing | None | 1 hour | Beginner |
 
 ### MP Training Opportunities ⭐ (from Keep My Spot's giver side, 2026-12-28, Session 1085)
 
@@ -14801,4 +14809,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-28 21:57 (v7.44)*
+*Last updated: 2026-12-28 22:47 (v7.45)*
