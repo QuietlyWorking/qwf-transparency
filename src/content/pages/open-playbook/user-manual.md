@@ -4,14 +4,14 @@ slug: "user-manual"
 pillar: "open-playbook"
 description: "**Version: 7.39 | Started: 251223 | Updated: 261225**"
 publishDate: "2024-12-20"
-modifiedDate: "2026-12-27"
+modifiedDate: "2026-12-28"
 tags: ["operations", "pkm", "automation", "azure", "docker", "calendar", "leads", "wisdom", "experts", "l4g", "content-calendar", "relationships"]
 isHome: false
 ---
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-28 04:39 | Source version: 7.43
+> Generated: 2026-12-28 21:57 | Source version: 7.44
 
 # QWU Backoffice User Manual
 
@@ -5700,8 +5700,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.43 by generate_public_manual.py"
-generated: "2026-12-28 04:39"
+source: "Auto-generated from private manual v7.44 by generate_public_manual.py"
+generated: "2026-12-28 21:57"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -8244,6 +8244,14 @@ text, so any check must live inside the pipeline. See `process_zoom_recording.md
 | Break the code on purpose: change one line at a time and check that a test notices | Testing, critical thinking | Reading simple SQL or Python | 2 hours | Intermediate |
 | Run one step of an automation in a throwaway copy, with stand-ins for the steps before it | Docker, n8n, test design | n8n basics | 3 hours | Advanced |
 | Write a click list someone else can follow without you | Technical writing | None | 1 hour | Beginner |
+
+### MP Training Opportunities ⭐ (from Keep My Spot's giver side, 2026-12-28, Session 1085)
+
+| Task / Pattern | Skills | Prerequisites | Time | Difficulty |
+|---|---|---|---|---|
+| Ask of every launch step: what breaks if it goes earlier, and what breaks if it goes later? | Planning, systems thinking | None | 1 hour | Beginner |
+| List every state a page can be in, and find the ones where it says nothing | UX, testing | Basic HTML | 2 hours | Beginner |
+| Load one file without its neighbours and see what stops working | Python, tests | Python basics | 1 hour | Intermediate |
 
 ### MP Training Opportunities ⭐ (from TIG's own Keep My Spot try, 2026-12-27, Session 1083)
 
@@ -14793,4 +14801,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-28 04:39 (v7.43)*
+*Last updated: 2026-12-28 21:57 (v7.44)*
