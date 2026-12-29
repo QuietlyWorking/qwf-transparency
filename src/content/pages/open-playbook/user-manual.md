@@ -11,7 +11,7 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-28 23:10 | Source version: 7.46
+> Generated: 2026-12-29 14:38 | Source version: 7.47
 
 # QWU Backoffice User Manual
 
@@ -244,6 +244,16 @@ The QWU infrastructure is monitored at three layers, all documented in `005 Oper
 | A time has a place | A review written the evening of November 30 in California was stamped December 1 in world time, and a page named the wrong month. Teaches time zones with a real consequence. | Intermediate |
 
 **Most valuable MP exercise:** give a student twenty made-up reviews and a rule meant to keep names out of quotes, and ask them to get one name past it. Then ask them to fix the rule and say what good quotes it now refuses.
+
+#### MP Training Opportunities (from Keep My Spot's money side, round 13, 2026-12-28, Session 1089)
+
+| Skill / Pattern | Why It Teaches | Difficulty |
+|-----------------|----------------|------------|
+| Let a stranger break it | Sixty-three tests passed, then a reviewer who had not written the code found three serious faults in half an hour. Teaches why the maker's own tests share the maker's blind spots. | Intermediate |
+| Walk a year in fifteen seconds | Give a copy of the system a clock you control, invent thirty givers, and let a year of cancels and price changes happen to them. Then compare what each was charged with what each was told. Teaches simulation and keeping a second, separate record of the truth. | Advanced |
+| Help without getting in the way | When someone gives up a month, the system quietly gives it to the next person. If that fails, the refund must still go through. Teaches designing a helper that can never harm the thing it helps. | Intermediate |
+
+**Most valuable MP exercise:** give a student a small program with ten passing tests and one planted fault the tests miss. Ask them to find it by changing one line at a time and seeing which changes no test notices.
 
 #### MP Training Opportunities (from the family story spine, 2026-12-25, Session 1078)
 
@@ -5700,8 +5710,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.46 by generate_public_manual.py"
-generated: "2026-12-28 23:10"
+source: "Auto-generated from private manual v7.47 by generate_public_manual.py"
+generated: "2026-12-29 14:38"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -14817,4 +14827,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-28 23:10 (v7.46)*
+*Last updated: 2026-12-29 14:38 (v7.47)*
