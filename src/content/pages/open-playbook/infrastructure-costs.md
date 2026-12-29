@@ -12,19 +12,19 @@ This page exists because we believe donor-partners deserve to see exactly where 
 
 Every figure on this page is generated automatically from the same constants file our backoffice scripts use. When infrastructure changes, this page changes. When we update a constant, an audit runs the next morning and reconciles it against the actual Azure invoice. If they disagree by more than 5%, the system raises an alert before anyone can publish a wrong number.
 
-_Last regenerated: 2026-10-31 (Pacific). Constants verified: 2026-10-31._
+_Last regenerated: 2026-12-29 (Pacific). Constants verified: 2026-12-24._
 
 ---
 
 ## The Headline
 
-- **Fixed monthly infrastructure:** $772.40
+- **Fixed monthly infrastructure:** $802.40
 - **Variable monthly budget (LLM + scraping):** up to $400.00
-- **Grand total at full variable spend:** up to $1,172.40/month
+- **Grand total at full variable spend:** up to $1,202.40/month
 
 That funds 16 active apps, ~50 automation workflows, ~280 Python scripts, and the entire backoffice that keeps QWF running.
 
-**Most recent month-to-date Azure spend (live):** $325.82 as of 2026-10-29.
+**Most recent month-to-date Azure spend (live):** $335.75 as of 2026-12-27.
 
 ---
 
@@ -40,7 +40,8 @@ Two virtual machines + supporting infrastructure. The big one runs the backoffic
 | qwu-n8n compute (B2s, 2 vCPU, 4 GB) | $30.37 | n8n workflow orchestration (~50 active workflows for emails, scheduling, monitoring) |
 | qwu-n8n disk (Standard SSD) | $4.00 | n8n workflow + execution data |
 | 2x static public IPs | $8.00 | One per VM, $4 each |
-| **Azure subtotal** | **$452.02** | |
+| claude-dev daily backup | $30.00 | A full copy of the main machine every day, each kept 30 days (added 2026-12-24; an estimate until its first full bill) |
+| **Azure subtotal** | **$482.02** | |
 
 ## Supabase (databases + auth + edge functions)
 
@@ -79,7 +80,7 @@ If we hit 75% of either budget, the system pings a Discord alert. If we hit 90%,
 
 ## The Bottom Line
 
-**Fixed:** $772.40/month. **Maximum if every variable budget hits 100%:** $1,172.40/month.
+**Fixed:** $802.40/month. **Maximum if every variable budget hits 100%:** $1,202.40/month.
 
 That covers every app, every automation, every dashboard, every email, every database, every monitor. No hidden line items. No marketing budget hidden in 'operations'. No executive compensation buried in 'professional services'.
 
@@ -95,7 +96,7 @@ Three things keep this page from drifting into marketing fiction:
 2. **Daily reconciliation.** A scheduled audit pulls our actual Azure spend each morning and compares it to the constants. Drift over 10% raises an alert. The day we change our setup and the day after are skipped, because those bills still hold the old setup.
 3. **Monthly invoice reconciliation.** On the 8th of each month, after Azure's invoice settles, we pull the finalized total for the prior month and reconcile it against the constants with a tighter 5% threshold. A month in which our setup changed is reported but not compared; the first full month after it is.
 
-**Most recent monthly reconciliation:** 2026-09 (internal report; full backoffice is browseable on GitHub)
+**Most recent monthly reconciliation:** 2026-11 (internal report; full backoffice is browseable on GitHub)
 
 **Source script:** `005 Operations/Execution/generate_cost_transparency.py`
 **Constants file:** `005 Operations/Execution/cost_constants.py`

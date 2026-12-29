@@ -4,14 +4,14 @@ slug: "user-manual"
 pillar: "open-playbook"
 description: "**Version: 7.39 | Started: 251223 | Updated: 261225**"
 publishDate: "2024-12-20"
-modifiedDate: "2026-12-28"
+modifiedDate: "2026-12-29"
 tags: ["operations", "pkm", "automation", "azure", "docker", "calendar", "leads", "wisdom", "experts", "l4g", "content-calendar", "relationships"]
 isHome: false
 ---
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-29 14:38 | Source version: 7.47
+> Generated: 2026-12-29 19:07 | Source version: 7.48
 
 # QWU Backoffice User Manual
 
@@ -194,6 +194,15 @@ The QWU infrastructure is monitored at three layers, all documented in `005 Oper
 - Always pings Betterstack heartbeat regardless of health status (v1.1.0). The heartbeat proves "VM is alive and monitoring is running." Service-level issues are reported via Discord alerts separately. A missing heartbeat should only mean "VM is unreachable."
 - Thresholds: 80% warning, 90% critical for disk/memory
 
+**Whole-machine backup of claude-dev** ⭐ NEW (2026-12-24, Session 1090)
+- Azure copies both disks every night at 1 AM Pacific (2 AM in summer) and keeps each copy 30 days. After the first full copy, only what changed is copied.
+- The backups live where this machine can read them but not change or delete them. Only TIG can restore, change the schedule or stop them.
+- `check_vm_backup.py` runs daily at 2:10 PM Pacific. A missed, incomplete or weakened backup sends an HQ notification, and a text about 5:10 PM. If the check itself stops, the same text comes.
+- **To ask how it's doing, tell any session "check the machine backup".**
+- **Lost a file on this machine?** It may be recoverable from the last 30 days. Say so before calling it gone.
+- Restore steps: `qwu_emergency_recovery_capabilities.md`, procedure E. Never start a restored copy beside the real machine: every scheduled email, text and charge would go twice. **Not rehearsed yet.**
+- Cost: about $22 a month on the pattern so far (January's bill gives the first real figure).
+
 **HQ header strip: disks, containers and space (updated 2026-10-27, Session 827; resize done 2026-10-29)**
 - `report_vm_health.py` (every 5 minutes) feeds the strip. Every disk of 10GB or more has its own daily trend line and its own warning, which now comes at **45 days to full** (was 30), so a warning always leaves more than a month to act. A one-time gain bigger than a tenth of a disk (data moved off, a big clean-up, a resize) is taken out before the trend is fitted; before this, the Oct 11 storage-disk move made a filling disk read "flat or recovering".
 - A stopped Docker container turns a machine red only when its restart policy says it should be running. A throwaway test database (restart "no") shows as a grey chip.
@@ -210,6 +219,17 @@ The QWU infrastructure is monitored at three layers, all documented in `005 Oper
 - **Sundays 03:30 Pacific:** `tidy_vault_git.sh` packs the vault's loose git objects with a capped, non-aggressive `git gc` (`gc.auto` stays 0; auto-gc mid-session froze the VM twice in July). First run: `.git` 4.8 GB to 958 MB in 3 minutes.
 - **Sundays 03:40 Pacific:** `prune_disk_caches.py --apply` removes only what rebuilds itself: the npm download cache, superseded VS Code server builds, vault `.tmp/` entries untouched 30 days, and `node_modules` of app copies untouched 30 days. Never logs, backups, test fixtures, anything the vault or a script names, anything a running process uses, or Docker. Dry run is the default; every deleted path is logged to `.tmp/logs/disk_prune.log`. If an old app copy says a module is missing, run `npm install` (or `npm ci`) in it.
 - Result 2026-10-11: `/` went from 88% / 16 GB free to 60% / 50 GB free. Before this, `/` grew a steady 8-9 GB a month, mostly new app working copies (~0.4 GB each) and regrowing caches.
+
+#### MP Training Opportunities (from the whole-machine backup, 2026-12-29, Session 1090)
+
+| Skill / Pattern | Why It Teaches | Difficulty |
+|-----------------|----------------|------------|
+| Put the backup where the machine cannot reach it | The first plan stored the backups in a place the machine itself could change, so anyone who took over the machine could have erased them. Teaches asking "who can delete this?" about every backup. | Intermediate |
+| Read what a role really allows | A role named "Backup Reader" also carried two write permissions. The plain "Reader" role did not. Teaches reading the permission list, not the name. | Intermediate |
+| Accepted is not seen | The push service accepted a test alert that its reader could not find. The alarm was changed so a bad day also ends in a text. Teaches proving an alert at the far end. | Beginner |
+| Prove a duplicate before deleting it | 106,756 files were matched to an archive by name and size, and 2,421 byte for byte, before one copy was deleted. The check also found photo originals a script still used, and those stayed. | Beginner |
+
+**Most valuable MP exercise:** give a student two folders that look the same, with three planted differences, and ask them to prove which one is safe to delete.
 
 #### MP Training Opportunities (from the L4G ad development process, 2026-11-10, Session 953)
 
@@ -5710,8 +5730,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.47 by generate_public_manual.py"
-generated: "2026-12-29 14:38"
+source: "Auto-generated from private manual v7.48 by generate_public_manual.py"
+generated: "2026-12-29 19:07"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -14827,4 +14847,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-29 14:38 (v7.47)*
+*Last updated: 2026-12-29 19:07 (v7.48)*
