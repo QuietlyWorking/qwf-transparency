@@ -11,7 +11,7 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-29 19:07 | Source version: 7.48
+> Generated: 2026-12-29 22:11 | Source version: 7.49
 
 # QWU Backoffice User Manual
 
@@ -264,6 +264,16 @@ The QWU infrastructure is monitored at three layers, all documented in `005 Oper
 | A time has a place | A review written the evening of November 30 in California was stamped December 1 in world time, and a page named the wrong month. Teaches time zones with a real consequence. | Intermediate |
 
 **Most valuable MP exercise:** give a student twenty made-up reviews and a rule meant to keep names out of quotes, and ask them to get one name past it. Then ask them to fix the rule and say what good quotes it now refuses.
+
+#### MP Training Opportunities (from Keep My Spot's money side, round 14, 2026-12-29, Session 1091)
+
+| Skill / Pattern | Why It Teaches | Difficulty |
+|-----------------|----------------|------------|
+| "We already told them" ... told them what? | A message goes once per donation. If it said "we'll try again" and the card then died for good, the person was never told that. Teaches checking what a message said, not only that one went. | Intermediate |
+| Is it the page, or my test? | A payment test failed one check of nine. The page was fine: a safety label in the test made the next step refuse, as it should. Teaches finding the cause before touching the code. | Intermediate |
+| Why is the test slow? | A test took 3 seconds alone and 30 in a fresh copy. The new copy had no statistics, so the database guessed badly. Teaches measuring before waiting longer. | Advanced |
+
+**Most valuable MP exercise:** list every message a library sends about one late book, then invent an order of events in which the reader never hears the thing that matters most.
 
 #### MP Training Opportunities (from Keep My Spot's money side, round 13, 2026-12-28, Session 1089)
 
@@ -5730,8 +5740,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.48 by generate_public_manual.py"
-generated: "2026-12-29 19:07"
+source: "Auto-generated from private manual v7.49 by generate_public_manual.py"
+generated: "2026-12-29 22:11"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -14847,4 +14857,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-29 19:07 (v7.48)*
+*Last updated: 2026-12-29 22:11 (v7.49)*
