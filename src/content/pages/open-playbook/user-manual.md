@@ -2,7 +2,7 @@
 title: "QWU Backoffice User Manual"
 slug: "user-manual"
 pillar: "open-playbook"
-description: "**Version: 7.51 | Started: 251223 | Updated: 261229**"
+description: "**Version: 7.53 | Started: 251223 | Updated: 261229**"
 publishDate: "2024-12-20"
 modifiedDate: "2026-12-29"
 tags: ["operations", "pkm", "automation", "azure", "docker", "calendar", "leads", "wisdom", "experts", "l4g", "content-calendar", "relationships"]
@@ -11,11 +11,11 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-30 00:45 | Source version: 7.52
+> Generated: 2026-12-30 05:30 | Source version: 7.53
 
 # QWU Backoffice User Manual
 
-**Version: 7.51 | Started: 251223 | Updated: 261229**
+**Version: 7.53 | Started: 251223 | Updated: 261229**
 
 A comprehensive guide to the QWU Backoffice agent workspace, covering architecture, daily operations, automation, and development workflows. These notes serve both as operational documentation and educational curriculum for Missing Pixel students.
 
@@ -5760,8 +5760,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.52 by generate_public_manual.py"
-generated: "2026-12-30 00:45"
+source: "Auto-generated from private manual v7.53 by generate_public_manual.py"
+generated: "2026-12-30 05:30"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -14111,7 +14111,9 @@ The Subscriptions page lists every recurring service we pay for. Each vendor has
 
 **Why it matters:** the "authorized" email that arrives after a purchase is a promise, not a payment. We checked 863 of those emails against the settled record and 53 were wrong. Some holds never became charges, and some orders settled for less.
 
-**If the card company's record cannot be read,** the nightly run uses the emails instead and says so in its log. Those numbers can include holds.
+**If the card company's record cannot be read,** the nightly run uses the emails instead and says so in its log. Those numbers can include holds. An hourly check asks whether our access key still works and sends one text if it is refused twice in a row.
+
+**Not there yet:** the monthly average shown for usage-based services comes from an older stored history, so some read low or high. The fix is planned.
 
 **"Charged while paused":** pausing a subscription in HQ does not pause the vendor. If a paused one charges the card anyway, HQ shows it on the row and sends one heads-up, once.
 
@@ -14147,6 +14149,17 @@ Search was added to the three surfaces that lacked it, chosen by measurement rat
 | L4G pipeline board | 48 of 62 bookings at `journey_stage='awaiting_choice'` | ✅ Visibility fixed `2d08c21`; placement is a TIG decision, HQ issue `34031f72` |
 
 The shared mechanism: **a config map or hardcoded list that drives render ITERATION**, so a value it was never taught renders nowhere while a count beside it still includes the row. Fixed by ordering off the **union** of known keys and keys present in the data, so an unknown value sorts last instead of vanishing.
+
+#### MP Training Opportunities (from the settled-charges session, 2026-12-29, Session 1094)
+
+| Skill / Pattern | Why It Teaches | Difficulty |
+|-----------------|----------------|------------|
+| A promise is not a payment | An "authorized" email looked like a bill. Matching 863 of them to the settled record found 53 that were wrong. Teaches checking a message against the record it describes. | Beginner |
+| Replay the past before you switch | The new source was tried on every old charge, both ways round, to prove no old one would raise a new alert. Teaches testing a switch on real history. | Intermediate |
+| Say which source answered | When the first source fails, the backup answers and the run says so. Teaches a fallback that never pretends to be the real thing. | Intermediate |
+| Look one step past done | The ledger was right, but the page averaged a different table. Comparing both at the end found it. Teaches following a number all the way to the screen. | Intermediate |
+
+**Most valuable MP exercise:** take one month of "you were charged" emails and compare them with the bank statement. Mark every one that differs and find out why.
 
 ### 🎓 Missing Pixel Training Opportunities
 
@@ -14893,4 +14906,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-30 00:45 (v7.52)*
+*Last updated: 2026-12-30 05:30 (v7.53)*
