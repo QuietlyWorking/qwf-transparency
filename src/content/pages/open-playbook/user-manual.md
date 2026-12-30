@@ -2,7 +2,7 @@
 title: "QWU Backoffice User Manual"
 slug: "user-manual"
 pillar: "open-playbook"
-description: "**Version: 7.39 | Started: 251223 | Updated: 261225**"
+description: "**Version: 7.51 | Started: 251223 | Updated: 261229**"
 publishDate: "2024-12-20"
 modifiedDate: "2026-12-29"
 tags: ["operations", "pkm", "automation", "azure", "docker", "calendar", "leads", "wisdom", "experts", "l4g", "content-calendar", "relationships"]
@@ -11,11 +11,11 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-30 00:21 | Source version: 7.50
+> Generated: 2026-12-30 00:45 | Source version: 7.52
 
 # QWU Backoffice User Manual
 
-**Version: 7.39 | Started: 251223 | Updated: 261225**
+**Version: 7.51 | Started: 251223 | Updated: 261229**
 
 A comprehensive guide to the QWU Backoffice agent workspace, covering architecture, daily operations, automation, and development workflows. These notes serve both as operational documentation and educational curriculum for Missing Pixel students.
 
@@ -264,6 +264,16 @@ The QWU infrastructure is monitored at three layers, all documented in `005 Oper
 | A time has a place | A review written the evening of November 30 in California was stamped December 1 in world time, and a page named the wrong month. Teaches time zones with a real consequence. | Intermediate |
 
 **Most valuable MP exercise:** give a student twenty made-up reviews and a rule meant to keep names out of quotes, and ask them to get one name past it. Then ask them to fix the rule and say what good quotes it now refuses.
+
+#### MP Training Opportunities (from Keep My Spot's nine readers, 2026-12-29, Session 1093)
+
+| Skill / Pattern | Why It Teaches | Difficulty |
+|-----------------|----------------|------------|
+| Written down, read by nobody | A record named the ad each month should reuse. Two programs wrote it and none ever read it, so a paid month would have had no picture. Teaches looking for the reader, not only the writer. | Intermediate |
+| Change nothing first | Nine tools learned a new kind of month. Each was run beside its old self and had to give the same answers as today. Teaches side-by-side comparison before a change goes in. | Intermediate |
+| Break it on purpose | Copies of the code with one line broken were run through the tests. A test that still passed was not checking anything. Teaches testing the tests. | Advanced |
+
+**Most valuable MP exercise:** pick one box on a paper form and find out who reads it. If nobody does, decide whether to drop the box or give it a reader.
 
 #### MP Training Opportunities (from Keep My Spot's giver side, round 12, 2026-12-29, Session 1092)
 
@@ -5750,8 +5760,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.50 by generate_public_manual.py"
-generated: "2026-12-30 00:21"
+source: "Auto-generated from private manual v7.52 by generate_public_manual.py"
+generated: "2026-12-30 00:45"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -14091,6 +14101,22 @@ Hot priority toggle (flame icon) bumps all selected actions to high priority.
 - **Prompt 123 (Mobile Fix)** ... Fixed Source App dropdown on mobile: touch scroll was blocked by Popover component intercepting touch events, search input not visible due to Popover positioning. CSS `touch-action: manipulation` fixes + Popover `sideOffset` adjustment.
 - **Prompt 124 (Editable Issues)** ... Added inline editing in the Issue Tracker detail drawer: click-to-edit description, subject, type badge, and source app. Changes save directly to Supabase without opening a separate form.
 
+### Subscriptions: What Counts as Spending (2026-12-29)
+
+The Subscriptions page lists every recurring service we pay for. Each vendor has its own virtual card, so a card's charges are that vendor's charges.
+
+**What counts:** money that settled, at the amount that settled. The numbers come from the card company's own record.
+
+**What does not count:** a hold that was released, a declined or expired attempt, a $0 card check, or a refund. A charge made today is "pending" until it settles, usually within a day.
+
+**Why it matters:** the "authorized" email that arrives after a purchase is a promise, not a payment. We checked 863 of those emails against the settled record and 53 were wrong. Some holds never became charges, and some orders settled for less.
+
+**If the card company's record cannot be read,** the nightly run uses the emails instead and says so in its log. Those numbers can include holds.
+
+**"Charged while paused":** pausing a subscription in HQ does not pause the vendor. If a paused one charges the card anyway, HQ shows it on the row and sends one heads-up, once.
+
+Details: `005 Operations/Directives/hq_subscriptions_tracker.md`.
+
 ### In-App Search Rollout (2026-07-28 → 07-30, direct code commits)
 
 **Added: July 30, 2026.** Not Lovable prompts ... HQ is direct-code since the CF Pages migration.
@@ -14867,4 +14893,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-30 00:21 (v7.50)*
+*Last updated: 2026-12-30 00:45 (v7.52)*
