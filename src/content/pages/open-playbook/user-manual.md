@@ -11,7 +11,7 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-29 22:11 | Source version: 7.49
+> Generated: 2026-12-30 00:21 | Source version: 7.50
 
 # QWU Backoffice User Manual
 
@@ -264,6 +264,16 @@ The QWU infrastructure is monitored at three layers, all documented in `005 Oper
 | A time has a place | A review written the evening of November 30 in California was stamped December 1 in world time, and a page named the wrong month. Teaches time zones with a real consequence. | Intermediate |
 
 **Most valuable MP exercise:** give a student twenty made-up reviews and a rule meant to keep names out of quotes, and ask them to get one name past it. Then ask them to fix the rule and say what good quotes it now refuses.
+
+#### MP Training Opportunities (from Keep My Spot's giver side, round 12, 2026-12-29, Session 1092)
+
+| Skill / Pattern | Why It Teaches | Difficulty |
+|-----------------|----------------|------------|
+| First plus a count is not the last | "June, three months" ended in August until one month in between belonged to someone else. Teaches reading the real list instead of working it out. | Beginner |
+| Look at every state | A page had fifteen things it could say, and one of them was nothing. A small script now asks for all fifteen. Teaches listing the states before testing them. | Intermediate |
+| Can they say no? | An email that says "reply if you'd rather not" can't be sent like a receipt. Teaches checking that a promise and a setting agree. | Intermediate |
+
+**Most valuable MP exercise:** write down everything a library page could tell you about one book, then find the state where the page would be blank.
 
 #### MP Training Opportunities (from Keep My Spot's money side, round 14, 2026-12-29, Session 1091)
 
@@ -5740,8 +5750,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.49 by generate_public_manual.py"
-generated: "2026-12-29 22:11"
+source: "Auto-generated from private manual v7.50 by generate_public_manual.py"
+generated: "2026-12-30 00:21"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -14857,4 +14867,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-29 22:11 (v7.49)*
+*Last updated: 2026-12-30 00:21 (v7.50)*
