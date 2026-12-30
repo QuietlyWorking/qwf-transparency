@@ -4,14 +4,14 @@ slug: "user-manual"
 pillar: "open-playbook"
 description: "**Version: 7.53 | Started: 251223 | Updated: 261229**"
 publishDate: "2024-12-20"
-modifiedDate: "2026-12-29"
+modifiedDate: "2026-12-30"
 tags: ["operations", "pkm", "automation", "azure", "docker", "calendar", "leads", "wisdom", "experts", "l4g", "content-calendar", "relationships"]
 isHome: false
 ---
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-30 05:30 | Source version: 7.53
+> Generated: 2026-12-30 20:31 | Source version: 7.54
 
 # QWU Backoffice User Manual
 
@@ -274,6 +274,16 @@ The QWU infrastructure is monitored at three layers, all documented in `005 Oper
 | Break it on purpose | Copies of the code with one line broken were run through the tests. A test that still passed was not checking anything. Teaches testing the tests. | Advanced |
 
 **Most valuable MP exercise:** pick one box on a paper form and find out who reads it. If nobody does, decide whether to drop the box or give it a reader.
+
+#### MP Training Opportunities (from putting Keep My Spot's nine readers live, 2026-12-30, Session 1097)
+
+| Skill / Pattern | Why It Teaches | Difficulty |
+|-----------------|----------------|------------|
+| Look again at the fix | A reviewer found a fault. The fix closed it and opened another, twice, with every test green. Teaches that a fix is new work and needs its own look. | Intermediate |
+| What goes in first | Eleven tools and two database changes leaned on each other. One wrong order would have set off alarms. Teaches drawing what depends on what before shipping. | Intermediate |
+| Ask when the records can't say | Two approved ads, and nothing on file says which is current. The program picks one and asks a person once. Teaches knowing when not to guess in silence. | Advanced |
+
+**Most valuable MP exercise:** fix one mistake in a friend's recipe, then have someone else cook from your version. Write down what your fix broke.
 
 #### MP Training Opportunities (from Keep My Spot's giver side, round 12, 2026-12-29, Session 1092)
 
@@ -5760,8 +5770,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.53 by generate_public_manual.py"
-generated: "2026-12-30 05:30"
+source: "Auto-generated from private manual v7.54 by generate_public_manual.py"
+generated: "2026-12-30 20:31"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -14906,4 +14916,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-30 05:30 (v7.53)*
+*Last updated: 2026-12-30 20:31 (v7.54)*
