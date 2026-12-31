@@ -11,7 +11,7 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-31 05:56 | Source version: 7.55
+> Generated: 2026-12-31 06:02 | Source version: 7.56
 
 # QWU Backoffice User Manual
 
@@ -274,6 +274,16 @@ The QWU infrastructure is monitored at three layers, all documented in `005 Oper
 | Break it on purpose | Copies of the code with one line broken were run through the tests. A test that still passed was not checking anything. Teaches testing the tests. | Advanced |
 
 **Most valuable MP exercise:** pick one box on a paper form and find out who reads it. If nobody does, decide whether to drop the box or give it a reader.
+
+#### MP Training Opportunities (from Keep My Spot's giver side, round 14, 2026-12-30, Session 1100)
+
+| Skill / Pattern | Why It Teaches | Difficulty |
+|-----------------|----------------|------------|
+| The test that fails before breakfast | Six checks failed at 5:37 in the morning and passed at night. The program rightly holds some emails until 7:00, and the checks used the real clock. Teaches setting the clock inside a test. | Beginner |
+| Break it first, then fix it | Before closing a small leak, we made the old code leak on purpose. Two checks failed. After the fix, the same two passed. Teaches proving that a check can fail. | Intermediate |
+| Is the way out on every screen? | A page showed "Switch off" on a good day. On the day a payment failed, the button was gone. Teaches checking every state of a page, starting with the worst one. | Beginner |
+
+**Most valuable MP exercise:** pick an app you use and find its cancel button. Then list every situation where a person would need it, and check whether it is still there.
 
 #### MP Training Opportunities (from the dispute pause, 2026-12-30, Session 1099)
 
@@ -5780,8 +5790,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.55 by generate_public_manual.py"
-generated: "2026-12-31 05:56"
+source: "Auto-generated from private manual v7.56 by generate_public_manual.py"
+generated: "2026-12-31 06:02"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -14926,4 +14936,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-31 05:56 (v7.55)*
+*Last updated: 2026-12-31 06:02 (v7.56)*
