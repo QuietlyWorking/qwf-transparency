@@ -11,7 +11,7 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-30 20:31 | Source version: 7.54
+> Generated: 2026-12-31 05:56 | Source version: 7.55
 
 # QWU Backoffice User Manual
 
@@ -274,6 +274,16 @@ The QWU infrastructure is monitored at three layers, all documented in `005 Oper
 | Break it on purpose | Copies of the code with one line broken were run through the tests. A test that still passed was not checking anything. Teaches testing the tests. | Advanced |
 
 **Most valuable MP exercise:** pick one box on a paper form and find out who reads it. If nobody does, decide whether to drop the box or give it a reader.
+
+#### MP Training Opportunities (from the dispute pause, 2026-12-30, Session 1099)
+
+| Skill / Pattern | Why It Teaches | Difficulty |
+|-----------------|----------------|------------|
+| It came back worse | A person let a bank's question go. It came back as a real dispute under the same number, and the program kept quiet because that number was "done". Teaches asking what else could arrive under a name you marked finished. | Intermediate |
+| Say when nothing happened | If a payment can't be matched to a person, the alert says "NOT paused" first. Teaches writing alerts for the day the safety net fails. | Intermediate |
+| A false alarm still costs | A security check failed over one comment. No door was open, and it still got fixed that day, because people stop reading alarms that cry wolf. | Beginner |
+
+**Most valuable MP exercise:** write the alert for a smoke detector whose battery died. Put the most important word first, then cut it to one line.
 
 #### MP Training Opportunities (from putting Keep My Spot's nine readers live, 2026-12-30, Session 1097)
 
@@ -5770,8 +5780,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.54 by generate_public_manual.py"
-generated: "2026-12-30 20:31"
+source: "Auto-generated from private manual v7.55 by generate_public_manual.py"
+generated: "2026-12-31 05:56"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -14916,4 +14926,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-30 20:31 (v7.54)*
+*Last updated: 2026-12-31 05:56 (v7.55)*
