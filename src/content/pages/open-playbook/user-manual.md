@@ -4,14 +4,14 @@ slug: "user-manual"
 pillar: "open-playbook"
 description: "**Version: 7.53 | Started: 251223 | Updated: 261229**"
 publishDate: "2024-12-20"
-modifiedDate: "2026-12-30"
+modifiedDate: "2026-12-31"
 tags: ["operations", "pkm", "automation", "azure", "docker", "calendar", "leads", "wisdom", "experts", "l4g", "content-calendar", "relationships"]
 isHome: false
 ---
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2026-12-31 06:06 | Source version: 7.57
+> Generated: 2027-01-01 01:00 | Source version: 7.59
 
 # QWU Backoffice User Manual
 
@@ -274,6 +274,26 @@ The QWU infrastructure is monitored at three layers, all documented in `005 Oper
 | Break it on purpose | Copies of the code with one line broken were run through the tests. A test that still passed was not checking anything. Teaches testing the tests. | Advanced |
 
 **Most valuable MP exercise:** pick one box on a paper form and find out who reads it. If nobody does, decide whether to drop the box or give it a reader.
+
+#### MP Training Opportunities (from the real monthly spend, 2026-12-31, Session 1102)
+
+| Skill / Pattern | Why It Teaches | Difficulty |
+|-----------------|----------------|------------|
+| Count a bill once | The page added the bill email and the card charge that paid it. Teaches choosing one source for each number, and keeping the other without counting it. | Beginner |
+| Fix the writer, then the value | A wrong price was cleared, and the nightly job wrote another wrong one. Teaches finding what wrote a value before you erase it. | Beginner |
+| Rehearse the undo | The change ran on a throwaway copy of the database, then the undo ran, and every column had to match the start. Teaches proving you can go back before you go forward. | Intermediate |
+
+**Most valuable MP exercise:** give a student a practice card statement and a folder of bill emails. Ask what was paid each month, and which two papers describe the same bill.
+
+#### MP Training Opportunities (from keeping private words out of the ledger, 2026-12-31, Session 1103)
+
+| Skill / Pattern | Why It Teaches | Difficulty |
+|-----------------|----------------|------------|
+| Prove that nothing else changed | One setting went into 64 places in 47 files. A small check took the setting back out of each file and compared the result with the original program: identical, every time. Teaches proving a wide edit instead of eyeballing it. | Intermediate |
+| A page that opens is not a page that answers | The web chat opened after a restart, so it was called working. A made-up question showed it dropped every model answer and gave a stock line instead. Teaches testing what the person came for, not the front door. | Beginner |
+| Ask who else gets a copy | The words were safe where they belonged, and a failed call could also copy them into a log nobody thought of. Teaches following private words to every place they land, including failures. | Intermediate |
+
+**Most valuable MP exercise:** give a student a tiny script that calls a service, catches every error and prints "done". Have them make the service answer, fail and refuse, and list what the script hides each time.
 
 #### MP Training Opportunities (from the mentor recording reader, 2026-12-30, Session 1101)
 
@@ -5800,8 +5820,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.57 by generate_public_manual.py"
-generated: "2026-12-31 06:06"
+source: "Auto-generated from private manual v7.59 by generate_public_manual.py"
+generated: "2027-01-01 01:00"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -11264,6 +11284,19 @@ the same system text comes back within 5 minutes, and prove it with
 On this fleet caching is worth a few dollars a month; the larger saving is repeat work (the same
 question asked night after night), handled by kickoff `llm-repeat-work-kickoff-2026-10-21.md`.
 
+### People's private words stay out of the usage ledger (2026-12-31)
+
+When a model call fails, the error can quote what we sent. The usage ledger used to keep the first 500 characters of that
+error. Any call that sends someone's private words (transcripts, emails, replies, texts, chats, voice memos, interview
+answers, or notes taken from them) now passes `private_input=True`, and the ledger keeps only the status code.
+
+- **New script?** If the prompt carries words a person said or wrote privately, add `private_input=True`.
+- **Leave it off** for public posts, reviews and videos, ad forms, brand stories and our own internal notes. The error's text helps there.
+- **A running service keeps its old code until it restarts.** After editing a file it loads, restart it and check its start time against the file's.
+- **Read the answer as `response.content`, a plain string.** `.get()`, `.choices` and `content[0].text` lose it.
+
+Full rule: `llm_model_strategy.md` §Edge Cases.
+
 ## Cost Intelligence System ⭐ NEW
 
 **Added: February 16, 2026**
@@ -14946,4 +14979,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2026-12-31 06:06 (v7.57)*
+*Last updated: 2027-01-01 01:00 (v7.59)*
