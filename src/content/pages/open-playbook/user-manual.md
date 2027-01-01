@@ -11,7 +11,7 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2027-01-01 21:21 | Source version: 7.65
+> Generated: 2027-01-01 23:02 | Source version: 7.66
 
 # QWU Backoffice User Manual
 
@@ -219,6 +219,13 @@ The QWU infrastructure is monitored at three layers, all documented in `005 Oper
 - **Sundays 03:30 Pacific:** `tidy_vault_git.sh` packs the vault's loose git objects with a capped, non-aggressive `git gc` (`gc.auto` stays 0; auto-gc mid-session froze the VM twice in July). First run: `.git` 4.8 GB to 958 MB in 3 minutes.
 - **Sundays 03:40 Pacific:** `prune_disk_caches.py --apply` removes only what rebuilds itself: the npm download cache, superseded VS Code server builds, vault `.tmp/` entries untouched 30 days, and `node_modules` of app copies untouched 30 days. Never logs, backups, test fixtures, anything the vault or a script names, anything a running process uses, or Docker. Dry run is the default; every deleted path is logged to `.tmp/logs/disk_prune.log`. If an old app copy says a module is missing, run `npm install` (or `npm ci`) in it.
 - Result 2026-10-11: `/` went from 88% / 16 GB free to 60% / 50 GB free. Before this, `/` grew a steady 8-9 GB a month, mostly new app working copies (~0.4 GB each) and regrowing caches.
+
+#### MP Training Opportunities (from a safe email list, 2027-01-01, Session 1112)
+
+| Task | Skills taught | Prerequisites | Time | Level |
+|---|---|---|---|---|
+| Build a list that fails toward silence: made-up people, four places a "no" can hide, and a tool that writes nothing if any one cannot be read | Python, testing, consent, respect for people | Basic Python | 5 hours | Intermediate |
+| Read a forecast and write a note that helps without scaring anyone, then reread the forecast the next day and fix what changed | Clear writing, checking sources | None | 2 hours | Beginner |
 
 #### MP Training Opportunities (from a signing guard, 2027-01-01, Session 1111)
 
@@ -5864,8 +5871,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.65 by generate_public_manual.py"
-generated: "2027-01-01 21:21"
+source: "Auto-generated from private manual v7.66 by generate_public_manual.py"
+generated: "2027-01-01 23:02"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -15026,4 +15033,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2027-01-01 21:21 (v7.65)*
+*Last updated: 2027-01-01 23:02 (v7.66)*
