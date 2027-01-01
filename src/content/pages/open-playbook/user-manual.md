@@ -4,14 +4,14 @@ slug: "user-manual"
 pillar: "open-playbook"
 description: "**Version: 7.53 | Started: 251223 | Updated: 261229**"
 publishDate: "2024-12-20"
-modifiedDate: "2026-12-31"
+modifiedDate: "2027-01-01"
 tags: ["operations", "pkm", "automation", "azure", "docker", "calendar", "leads", "wisdom", "experts", "l4g", "content-calendar", "relationships"]
 isHome: false
 ---
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2027-01-01 07:02 | Source version: 7.62
+> Generated: 2027-01-01 10:29 | Source version: 7.63
 
 # QWU Backoffice User Manual
 
@@ -301,6 +301,16 @@ The QWU infrastructure is monitored at three layers, all documented in `005 Oper
 | Ask who else gets a copy | The words were safe where they belonged, and a failed call could also copy them into a log nobody thought of. Teaches following private words to every place they land, including failures. | Intermediate |
 
 **Most valuable MP exercise:** give a student a tiny script that calls a service, catches every error and prints "done". Have them make the service answer, fail and refuse, and list what the script hides each time.
+
+#### MP Training Opportunities (from releasing the transcript upload, 2027-01-01)
+
+| Skill / Pattern | Why It Teaches | Difficulty |
+|-----------------|----------------|------------|
+| Ask a fresh pair of eyes to break it | Two reviews had passed and every test was green. A new reviewer, told to break it and not to praise it, found eight real faults in twelve minutes. Teaches that tests check what you thought of, and a stranger checks the rest. | Intermediate |
+| One set of examples for two languages | The same rules run on the phone and on the server. Both are held to one file of made-up cases, and then to 60,000 random ones. Teaches keeping two copies of a rule honest. | Advanced |
+| Know the way back before you step | Each release step had its undo rehearsed first. Teaches small steps, each proven before and after, with a known way home. | Beginner |
+
+**Most valuable MP exercise:** write a rule that decides whether a reply means yes. Give it to a partner with one job: find a polite, ordinary sentence that fools it. "I have a problem with that" fooled ours.
 
 #### MP Training Opportunities (from releasing the mentor recording, 2026-12-31, Session 1105)
 
@@ -5846,8 +5856,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.62 by generate_public_manual.py"
-generated: "2027-01-01 07:02"
+source: "Auto-generated from private manual v7.63 by generate_public_manual.py"
+generated: "2027-01-01 10:29"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -8223,7 +8233,7 @@ chapter inherits ... see `feedback_build_qnt_features_against_tenant_db_not_vaul
 | The mentor's availability page **saves itself** (no Save button; a status line says saved / not yet / failed) | Live 2026-09-23, TIG's ruling the same day |
 | Two public walk-through pages, `/mentor-meeting-how-to` (for members) and `/mentor-window-how-to` (for mentors) | Live 2026-09-23; nine scenes each, screens from the public demo chapter only |
 | Nightly booker (`qnt_mentor_scheduler.py`) | Live every morning at 7:00 Pacific since 2026-10-15 |
-| A meeting's recording fills the empty boxes of its form, with the words behind each box | The screen and its protected storage are live since 2026-12-31 for TIG only (migration 072). Nothing reads a meeting on a schedule. An upload place for every mentor is next: see the [Networking Chapter] Mentor System Status |
+| A meeting's recording fills the empty boxes of its form, with the words behind each box | Live since 2027-01-01 for TIG only: he adds Zoom's transcript to the form (migration 073), a reader that runs every minute fills the empty boxes for him to check, and "Don't use this recording" takes it all away. It reads only after the member's yes. Opening it to every mentor waits on his word: see the [Networking Chapter] Mentor System Status |
 
 ### The one script in this program that sends
 
@@ -15008,4 +15018,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2027-01-01 07:02 (v7.62)*
+*Last updated: 2027-01-01 10:29 (v7.63)*
