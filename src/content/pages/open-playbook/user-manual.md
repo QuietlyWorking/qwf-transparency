@@ -11,7 +11,7 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2027-01-01 06:33 | Source version: 7.61
+> Generated: 2027-01-01 06:39 | Source version: 7.62
 
 # QWU Backoffice User Manual
 
@@ -284,6 +284,13 @@ The QWU infrastructure is monitored at three layers, all documented in `005 Oper
 | Rehearse the undo | The change ran on a throwaway copy of the database, then the undo ran, and every column had to match the start. Teaches proving you can go back before you go forward. | Intermediate |
 
 **Most valuable MP exercise:** give a student a practice card statement and a folder of bill emails. Ask what was paid each month, and which two papers describe the same bill.
+
+#### MP Training Opportunities (from six scripts that dropped the model's answer, 2026-12-31, Session 1106)
+
+| Task | Skills taught | Prerequisites | Time | Level |
+|------|---------------|---------------|------|-------|
+| Write a test that fails on the broken code first, then fix the code and watch it pass, with the network replaced by a made-up answer | pytest, test doubles, reading an API's return type | Basic Python | 2 hours | Intermediate |
+| Try a chat helper as a real visitor: write 20 everyday questions, find which get a wrong reply, and explain why (a word search that matches pieces of words) | Exploratory testing, empathy for the reader, string matching | None | 1 hour | Beginner |
 
 #### MP Training Opportunities (from keeping private words out of the ledger, 2026-12-31, Session 1103)
 
@@ -5839,8 +5846,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.61 by generate_public_manual.py"
-generated: "2027-01-01 06:33"
+source: "Auto-generated from private manual v7.62 by generate_public_manual.py"
+generated: "2027-01-01 06:39"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -9524,6 +9531,8 @@ Response Summary
 
 The Ezer Universal Interface is a cross-domain AI chat widget that provides a consistent conversational AI experience across all QWU-affiliated websites with progressive trust tiers and site-specific intelligence.
 
+**Status (2026-12-31):** the chat is not on any QWF site yet. It answers on its demo page, and its content is being reviewed before it goes public. When a model call fails, the visitor gets a kind standard line and the service log records `[WARN] Ezer got no model answer`. Public answers have a daily limit.
+
 ### Key Concept: "The Octopus That Swims Through All Waters"
 
 Ezer appears as a friendly octopus (🐙) toggle button on any QWU site. When clicked, it opens a CRT-styled chat sidebar. The same user identity persists across all domains via a cross-domain cookie bridge.
@@ -9588,7 +9597,7 @@ Each QWU site has its own context that shapes Ezer's behavior:
 - `100 Resources/ezer-widget/demo.html` - Testing page
 
 **Server:**
-- `005 Operations/Execution/digital_twin_server.py` - Central API (v1.12.0)
+- `005 Operations/Execution/digital_twin_server.py` - Central API (v1.14.1)
 - `005 Operations/Execution/ezer_site_contexts.json` - Site configurations
 
 **Directive:**
@@ -14999,4 +15008,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2027-01-01 06:33 (v7.61)*
+*Last updated: 2027-01-01 06:39 (v7.62)*
