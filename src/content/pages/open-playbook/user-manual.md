@@ -11,7 +11,7 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2027-01-01 01:00 | Source version: 7.59
+> Generated: 2027-01-01 06:10 | Source version: 7.60
 
 # QWU Backoffice User Manual
 
@@ -304,6 +304,15 @@ The QWU infrastructure is monitored at three layers, all documented in `005 Oper
 | Test the exact question the page asks | The database passed its own test, but the page asked for its rows in a slightly different way and would have been refused. Teaches testing with the real query, as the real person. | Intermediate |
 
 **Most valuable MP exercise:** write ten ways a friend might say yes, no or "not sure" to a favor. Swap lists with a partner, and sort theirs without asking what they meant.
+
+#### MP Training Opportunities (from checking a security warning, 2026-12-31, Session 1104)
+
+| Skill / Pattern | Why It Teaches | Difficulty |
+|-----------------|----------------|------------|
+| Read the warning, not the label | Five warnings, one marked critical. Each needs something our site doesn't have, so none could hurt it. Teaches asking "what has to be true for this to reach us?" before reacting. | Beginner |
+| The practice kitchen had an older oven | Every test passed, on older tools than the live site uses. Nobody had compared the two. Teaches checking that practice matches the real thing before trusting the result. | Intermediate |
+
+**Most valuable MP exercise:** find a recall notice for something in your kitchen. Work out from the model number whether yours is affected, and show how you know.
 
 #### MP Training Opportunities (from Keep My Spot's giver side, round 14, 2026-12-30, Session 1100)
 
@@ -5820,8 +5829,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.59 by generate_public_manual.py"
-generated: "2027-01-01 01:00"
+source: "Auto-generated from private manual v7.60 by generate_public_manual.py"
+generated: "2027-01-01 06:10"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -14979,4 +14988,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2027-01-01 01:00 (v7.59)*
+*Last updated: 2027-01-01 06:10 (v7.60)*
