@@ -11,7 +11,7 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2027-01-01 06:10 | Source version: 7.60
+> Generated: 2027-01-01 06:33 | Source version: 7.61
 
 # QWU Backoffice User Manual
 
@@ -294,6 +294,16 @@ The QWU infrastructure is monitored at three layers, all documented in `005 Oper
 | Ask who else gets a copy | The words were safe where they belonged, and a failed call could also copy them into a log nobody thought of. Teaches following private words to every place they land, including failures. | Intermediate |
 
 **Most valuable MP exercise:** give a student a tiny script that calls a service, catches every error and prints "done". Have them make the service answer, fail and refuse, and list what the script hides each time.
+
+#### MP Training Opportunities (from releasing the mentor recording, 2026-12-31, Session 1105)
+
+| Skill / Pattern | Why It Teaches | Difficulty |
+|-----------------|----------------|------------|
+| Say what is allowed, not what is forbidden | A list of bad phrases kept missing new ones. Checking that the sentence WAS the right sentence closed most gaps at once. Teaches choosing an allow list when a miss is costly. | Intermediate |
+| Measure both kinds of mistake | A safety check dropped about one true note in four and still missed most false ones. Counting both on made-up pairs showed which rule to change. Teaches scoring false alarms and misses side by side. | Intermediate |
+| Test the belief before you build on it | Everyone remembered the captions as poor. A blind comparison found a second tool was no better. Teaches a small fair test, and saying what it did not test. | Beginner |
+
+**Most valuable MP exercise:** write a rule that spots when somebody takes back a promise. Trade rules with a partner and try to get past theirs using only polite, ordinary sentences.
 
 #### MP Training Opportunities (from the mentor recording reader, 2026-12-30, Session 1101)
 
@@ -5829,8 +5839,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.60 by generate_public_manual.py"
-generated: "2027-01-01 06:10"
+source: "Auto-generated from private manual v7.61 by generate_public_manual.py"
+generated: "2027-01-01 06:33"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -8205,7 +8215,8 @@ chapter inherits ... see `feedback_build_qnt_features_against_tenant_db_not_vaul
 | Every screen (Lead Mentor console, the mentor's availability page, the member's confirm / move page, the session form) | **Live on `quietlynetworking.org`** since 2026-09-09, extended through 2026-09-23 |
 | The mentor's availability page **saves itself** (no Save button; a status line says saved / not yet / failed) | Live 2026-09-23, TIG's ruling the same day |
 | Two public walk-through pages, `/mentor-meeting-how-to` (for members) and `/mentor-window-how-to` (for mentors) | Live 2026-09-23; nine scenes each, screens from the public demo chapter only |
-| Nightly booker (`qnt_mentor_scheduler.py`) | Built and dry-run clean; **no cron installed** ... it waits on TIG's "flip the scheduler" |
+| Nightly booker (`qnt_mentor_scheduler.py`) | Live every morning at 7:00 Pacific since 2026-10-15 |
+| A meeting's recording fills the empty boxes of its form, with the words behind each box | The screen and its protected storage are live since 2026-12-31 for TIG only (migration 072). Nothing reads a meeting on a schedule. An upload place for every mentor is next: see the [Networking Chapter] Mentor System Status |
 
 ### The one script in this program that sends
 
@@ -14988,4 +14999,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2027-01-01 06:10 (v7.60)*
+*Last updated: 2027-01-01 06:33 (v7.61)*
