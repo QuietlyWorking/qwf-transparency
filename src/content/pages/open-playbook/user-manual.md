@@ -11,7 +11,7 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2027-01-01 06:39 | Source version: 7.62
+> Generated: 2027-01-01 07:02 | Source version: 7.62
 
 # QWU Backoffice User Manual
 
@@ -5847,7 +5847,7 @@ Format: Searchable markdown with YAML frontmatter
 type: meeting-transcript
 tags: [transcript, imported]
 source: "Auto-generated from private manual v7.62 by generate_public_manual.py"
-generated: "2027-01-01 06:39"
+generated: "2027-01-01 07:02"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -9531,7 +9531,7 @@ Response Summary
 
 The Ezer Universal Interface is a cross-domain AI chat widget that provides a consistent conversational AI experience across all QWU-affiliated websites with progressive trust tiers and site-specific intelligence.
 
-**Status (2026-12-31):** the chat is not on any QWF site yet. It answers on its demo page, and its content is being reviewed before it goes public. When a model call fails, the visitor gets a kind standard line and the service log records `[WARN] Ezer got no model answer`. Public answers have a daily limit.
+**Status (2026-12-31):** the chat is not on any QWF site yet, and it is switched off while its content is reviewed. Until then it gives one line asking people to write to us. When a model call fails, the visitor gets a kind standard line and the service log records `[WARN] Ezer got no model answer`. Public answers have a daily limit.
 
 ### Key Concept: "The Octopus That Swims Through All Waters"
 
@@ -9597,7 +9597,7 @@ Each QWU site has its own context that shapes Ezer's behavior:
 - `100 Resources/ezer-widget/demo.html` - Testing page
 
 **Server:**
-- `005 Operations/Execution/digital_twin_server.py` - Central API (v1.14.1)
+- `005 Operations/Execution/digital_twin_server.py` - Central API (v1.14.2)
 - `005 Operations/Execution/ezer_site_contexts.json` - Site configurations
 
 **Directive:**
@@ -15008,4 +15008,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2027-01-01 06:39 (v7.62)*
+*Last updated: 2027-01-01 07:02 (v7.62)*
