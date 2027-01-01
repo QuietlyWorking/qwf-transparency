@@ -11,7 +11,7 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2027-01-01 10:29 | Source version: 7.63
+> Generated: 2027-01-01 18:14 | Source version: 7.64
 
 # QWU Backoffice User Manual
 
@@ -308,6 +308,7 @@ The QWU infrastructure is monitored at three layers, all documented in `005 Oper
 |-----------------|----------------|------------|
 | Ask a fresh pair of eyes to break it | Two reviews had passed and every test was green. A new reviewer, told to break it and not to praise it, found eight real faults in twelve minutes. Teaches that tests check what you thought of, and a stranger checks the rest. | Intermediate |
 | One set of examples for two languages | The same rules run on the phone and on the server. Both are held to one file of made-up cases, and then to 60,000 random ones. Teaches keeping two copies of a rule honest. | Advanced |
+| Test the fix on ordinary days too | A fix caught every secret it was written for, and also hid "go in and remove that". A list of 122 everyday sentences showed it at once. Teaches measuring what a rule wrongly catches, beside what it rightly does. | Intermediate |
 | Know the way back before you step | Each release step had its undo rehearsed first. Teaches small steps, each proven before and after, with a known way home. | Beginner |
 
 **Most valuable MP exercise:** write a rule that decides whether a reply means yes. Give it to a partner with one job: find a polite, ordinary sentence that fools it. "I have a problem with that" fooled ours.
@@ -5856,8 +5857,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.63 by generate_public_manual.py"
-generated: "2027-01-01 10:29"
+source: "Auto-generated from private manual v7.64 by generate_public_manual.py"
+generated: "2027-01-01 18:14"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -15018,4 +15019,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2027-01-01 10:29 (v7.63)*
+*Last updated: 2027-01-01 18:14 (v7.64)*
