@@ -11,7 +11,7 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2027-01-02 05:54 | Source version: 7.69
+> Generated: 2027-01-02 06:16 | Source version: 7.70
 
 # QWU Backoffice User Manual
 
@@ -219,6 +219,14 @@ The QWU infrastructure is monitored at three layers, all documented in `005 Oper
 - **Sundays 03:30 Pacific:** `tidy_vault_git.sh` packs the vault's loose git objects with a capped, non-aggressive `git gc` (`gc.auto` stays 0; auto-gc mid-session froze the VM twice in July). First run: `.git` 4.8 GB to 958 MB in 3 minutes.
 - **Sundays 03:40 Pacific:** `prune_disk_caches.py --apply` removes only what rebuilds itself: the npm download cache, superseded VS Code server builds, vault `.tmp/` entries untouched 30 days, `node_modules` of app copies untouched 7 days, and (since 2027-01-01) abandoned test databases: unnamed Docker volumes holding Postgres, attached to nothing and untouched 7 days. Never logs, backups, test fixtures, anything the vault or a script names, anything a running process uses, or a NAMED Docker volume. To keep a test database, give its volume a name; to leave none behind, remove the container with `docker rm -fv`. Dry run is the default; every deleted path is logged to `.tmp/logs/disk_prune.log`. If an old app copy says a module is missing, run `npm install` (or `npm ci`) in it.
 - Result 2026-10-11: `/` went from 88% / 16 GB free to 60% / 50 GB free. Before this, `/` grew a steady 8-9 GB a month, mostly new app working copies (~0.4 GB each) and regrowing caches.
+
+#### MP Training Opportunities (from a 3D house built as a spec, 2027-01-01, Session 1117)
+
+| Task | Skills taught | Prerequisites | Time | Level |
+|---|---|---|---|---|
+| List every layer in a printed drawing, word for word, with its source and date | Careful reading, source tracking, settling two sheets that disagree | None | 2 hours | Beginner |
+| Keep labels beside a turning 3D model from ever touching | Layout math, 3D projection, accessible web pages | HTML and JavaScript | 6 hours | Advanced |
+| Write a browser test that turns every view and looks for faults | Automated testing, phone and desktop checks | Basic Python | 4 hours | Intermediate |
 
 #### MP Training Opportunities (from a fundraiser's money map, 2027-01-01, Session 1115)
 
@@ -5899,8 +5907,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.69 by generate_public_manual.py"
-generated: "2027-01-02 05:54"
+source: "Auto-generated from private manual v7.70 by generate_public_manual.py"
+generated: "2027-01-02 06:16"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -15066,4 +15074,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2027-01-02 05:54 (v7.69)*
+*Last updated: 2027-01-02 06:16 (v7.70)*
