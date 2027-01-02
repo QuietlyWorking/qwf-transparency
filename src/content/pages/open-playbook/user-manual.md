@@ -11,7 +11,7 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2027-01-01 23:02 | Source version: 7.66
+> Generated: 2027-01-02 04:41 | Source version: 7.68
 
 # QWU Backoffice User Manual
 
@@ -217,8 +217,20 @@ The QWU infrastructure is monitored at three layers, all documented in `005 Oper
 - Two disks. The fast NVMe OS disk holds everything live: the vault, live SQLite, Docker, sessions, app copies. The cheaper **storage disk** (`claude-dev-vm-storage-1`, E10, mounted at `/mnt/storage` by UUID with `nofail`) holds cold data behind symlinks at the old paths: `~/backups` (website media mirror, website DB dumps, SQLite spares), `~/call_intel/archive`, `~/call_intel/inbox/drive_exports`. No script path changed. `df /` no longer counts that data.
 - `backup_wpmu.sh` v1.1.0 measures free space on the disk the mirror lives on, in MB (`df -BG` rounds up and hid a sub-15 GB reading).
 - **Sundays 03:30 Pacific:** `tidy_vault_git.sh` packs the vault's loose git objects with a capped, non-aggressive `git gc` (`gc.auto` stays 0; auto-gc mid-session froze the VM twice in July). First run: `.git` 4.8 GB to 958 MB in 3 minutes.
-- **Sundays 03:40 Pacific:** `prune_disk_caches.py --apply` removes only what rebuilds itself: the npm download cache, superseded VS Code server builds, vault `.tmp/` entries untouched 30 days, and `node_modules` of app copies untouched 30 days. Never logs, backups, test fixtures, anything the vault or a script names, anything a running process uses, or Docker. Dry run is the default; every deleted path is logged to `.tmp/logs/disk_prune.log`. If an old app copy says a module is missing, run `npm install` (or `npm ci`) in it.
+- **Sundays 03:40 Pacific:** `prune_disk_caches.py --apply` removes only what rebuilds itself: the npm download cache, superseded VS Code server builds, vault `.tmp/` entries untouched 30 days, `node_modules` of app copies untouched 7 days, and (since 2027-01-01) abandoned test databases: unnamed Docker volumes holding Postgres, attached to nothing and untouched 7 days. Never logs, backups, test fixtures, anything the vault or a script names, anything a running process uses, or a NAMED Docker volume. To keep a test database, give its volume a name; to leave none behind, remove the container with `docker rm -fv`. Dry run is the default; every deleted path is logged to `.tmp/logs/disk_prune.log`. If an old app copy says a module is missing, run `npm install` (or `npm ci`) in it.
 - Result 2026-10-11: `/` went from 88% / 16 GB free to 60% / 50 GB free. Before this, `/` grew a steady 8-9 GB a month, mostly new app working copies (~0.4 GB each) and regrowing caches.
+
+#### MP Training Opportunities (from a recap header, 2027-01-01, Session 1114)
+
+| Task | Skills taught | Prerequisites | Time | Level |
+|---|---|---|---|---|
+| Test an AI yes/no check: gather public domain pictures that should pass and fail, add trick ones (someone cut off at the edge, written orders in the picture), run them all and fix what it gets wrong | AI evaluation, safety thinking, Python | Basic Python | 3 hours | Intermediate |
+
+#### MP Training Opportunities (from a filling disk, 2027-01-01, Session 1113)
+
+| Task | Skills taught | Prerequisites | Time | Level |
+|---|---|---|---|---|
+| Find what filled a disk: compare the free-space log with what was made each day, prove the cause with one throwaway container, and look inside before deleting | Linux, Docker, evidence before action | Basic command line | 3 hours | Intermediate |
 
 #### MP Training Opportunities (from a safe email list, 2027-01-01, Session 1112)
 
@@ -5438,6 +5450,14 @@ no send path, and must not be given one.
 | Notification | **One** SMS per meeting: how many drafts, who for, and the Outlook Drafts link. |
 | Consent | `check_send_permission_v2(..., "relationship_touchpoint", fail_open=True)` still runs. A draft TIG sends by hand is still a send. |
 
+**The header's pictures (since 2026-12-31).** Each recap opens with the people who met. For a confirmed adult the circle is,
+in order: their own Quietly Networking photo (only while they share it with everyone), one TIG confirmed, one found on their
+own website or LinkedIn profile, else their initial. A found face or member photo is drawn only after `check_recap_face.py`
+has looked at it: one person, clear, nobody else, and an adult (a member's own photo may also read "could be under 21",
+because their record says they are an adult). Anyone who looks young is always refused. An organization's logo found on its
+own site goes in when everyone on their side shares it. TIG's note says in words what was added and how to take it out.
+Three switches in `meeting_recap_look_config.json`: `found_in_header`, `found_pictures_in_header`, `member_photos`.
+
 **What was removed and why (2026-08-30).** The former appreciation system SMS'd TIG asking for a
 compliment, staged the email, reminded at T+1h and T+2h, and **sent it anyway at T+5h** with a
 generic warm P.S. Three faults, found by ground-truthing one SMS:
@@ -5871,8 +5891,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.66 by generate_public_manual.py"
-generated: "2027-01-01 23:02"
+source: "Auto-generated from private manual v7.68 by generate_public_manual.py"
+generated: "2027-01-02 04:41"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -7105,8 +7125,13 @@ df -h
 # Find large files
 du -sh * | sort -h
 
-# Clean Docker
-docker system prune -a
+# See what Docker holds (du cannot see it without root)
+docker system df
+
+# Preview the safe trim, then add --apply
+.venv/bin/python "005 Operations/Execution/prune_disk_caches.py"
+
+# NEVER: docker volume prune -a (it deletes named volumes, some of them only copies)
 ```
 
 ### MCP Server Connection Issues
@@ -15033,4 +15058,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2027-01-01 23:02 (v7.66)*
+*Last updated: 2027-01-02 04:41 (v7.68)*
