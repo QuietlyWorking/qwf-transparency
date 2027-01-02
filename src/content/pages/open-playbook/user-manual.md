@@ -11,7 +11,7 @@ isHome: false
 > [!INFO] PUBLIC VERSION
 > This is the public, redacted version of the QWU Backoffice User Manual. Sensitive data (IPs, credentials, project IDs, personal names) has been replaced with descriptive placeholders like `<VM_IP>` or `[Member Name]`. The structure and educational content are preserved for transparency and Missing Pixel student training.
 >
-> Generated: 2027-01-02 06:21 | Source version: 7.71
+> Generated: 2027-01-02 07:32 | Source version: 7.72
 
 # QWU Backoffice User Manual
 
@@ -235,6 +235,12 @@ The QWU infrastructure is monitored at three layers, all documented in `005 Oper
 | Count every possible card instead of guessing the best and worst | Listing every case in code, testing against known answers | Basic JavaScript | 3 hours | Intermediate |
 | Build a page on the same tested math it shows | Keeping math apart from looks, one source of truth | HTML and JavaScript | 4 hours | Intermediate |
 | Check a claim at its source before someone signs it | Reading official rules and public records | None | 1 hour | Beginner |
+
+#### MP Training Opportunities (from a home for pictures, 2027-01-01, Session 1121)
+
+| Task | Skills taught | Prerequisites | Time | Level |
+|---|---|---|---|---|
+| Break a set of database rules on purpose, one rule per copy, in a practice database, and find which checks miss the break; then fix the checks | Testing, SQL, access rules | Basic SQL | 3 hours | Advanced |
 
 #### MP Training Opportunities (from a recap header, 2027-01-01, Session 1114)
 
@@ -5475,6 +5481,12 @@ because their record says they are an adult). Anyone who looks young is always r
 own site goes in when everyone on their side shares it. TIG's note says in words what was added and how to take it out.
 Three switches in `meeting_recap_look_config.json`: `found_in_header`, `found_pictures_in_header`, `member_photos`.
 
+**QCM keeps every picture a recap uses (since 2027-01-01).** After the drafts are made, `give_recap_pictures.py` gives QCM each photo
+and logo the header used (switch `qcm_keeps_pictures`). The recap does not read them from QCM yet. At 03:40 Pacific
+`sweep_qcm_pictures.py --apply` follows changes in Quietly Networking, removes pictures of anyone the youth rule holds, and deletes
+files that should be gone; Betterstack alarms if it stops. To check that every stored file is the one on record:
+`carry_pictures_to_qcm.py --proof`. Details: `002 Projects/_Quietly CRM/QCM-Pictures-and-Logos-Design.md`.
+
 **What was removed and why (2026-08-30).** The former appreciation system SMS'd TIG asking for a
 compliment, staged the email, reminded at T+1h and T+2h, and **sent it anyway at T+5h** with a
 generic warm P.S. Three faults, found by ground-truthing one SMS:
@@ -5908,8 +5920,8 @@ Format: Searchable markdown with YAML frontmatter
 ---
 type: meeting-transcript
 tags: [transcript, imported]
-source: "Auto-generated from private manual v7.71 by generate_public_manual.py"
-generated: "2027-01-02 06:21"
+source: "Auto-generated from private manual v7.72 by generate_public_manual.py"
+generated: "2027-01-02 07:32"
 date: 2025-07-18
 topic: "Time with Sue & [Participant]"
 duration_minutes: 69
@@ -15075,4 +15087,4 @@ Log: `.tmp/logs/call_intel_ingest.log`. All three are dry-run by default and ide
 
 ---
 
-*Last updated: 2027-01-02 06:21 (v7.71)*
+*Last updated: 2027-01-02 07:32 (v7.72)*
